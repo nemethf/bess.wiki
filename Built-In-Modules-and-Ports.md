@@ -269,7 +269,7 @@ Example use in bessctl: `setDefaultGate(gate=2)`
 ### FlowGen()
 The FlowGen module generates simulated TCP flows of packets with correct SYN/FIN flags and sequence numbers.
 This module is useful for testing, e.g., a NAT module or other flow-aware code.
-Packets are generated off a base, "template" packet by modifying the IP src/dst and TCP src/dst. By default, only the ports are changed and will be modified by incrementing the template ports by up to 2000 more than the template values.
+Packets are generated off a base, "template" packet by modifying the IP src/dst and TCP src/dst. By default, only the ports are changed and will be modified by incrementing the template ports by up to 20000 more than the template values.
 
 __Input Gates__: 0
 __Output Gates__: 1
@@ -599,28 +599,54 @@ __Output Gates__: 1
 
 
 
+<a name="bess.pb.Measure.GetSummary()"/>
+
+### Measure.GetSummary()
+The Measure module measures and collects latency/jitter data for packets
+annotated by a Timestamp module. Note that Timestamp and Measure module must reside
+on the server for accurate measurement (as a result, the most typical use case is
+measuring roundtrip time).
+Optionally, you can also retrieve percentile values by specifying points in
+"percentiles". For example, "percentiles" of [50.0, 99.0] will return
+[median, 99'th %-ile tail latency] in "percentile_values_ns" in the response.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| clear | [bool](#bool) | optional | if true, the data will be all cleared after read |
+| latency_percentiles | [double](#double) | repeated | ascending list of real numbers in [0.0, 100.0] |
+| jitter_percentiles | [double](#double) | repeated | ascending list of real numbers in [0.0, 100.0] |
+
+
+
 <a name="bess.pb.Measure.GetSummaryResponse"/>
 
 ### Measure.GetSummaryResponse
-The Measure module function `get_summary()` takes no parameters and returns
-the following values.
+The Measure module function `get_summary()` returns the following values.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | timestamp | [double](#double) | optional | Seconds since boot. |
-| packets | [uint64](#uint64) | optional | The total number of packets seen by this module. |
-| bits | [uint64](#uint64) | optional | The total number of bits seen by this module. |
-| total_latency_ns | [uint64](#uint64) | optional | Sum of all round trip times across all packets |
-| latency_min_ns | [uint64](#uint64) | optional | The minimum latency for any packet observed by the Measure module. |
-| latency_avg_ns | [uint64](#uint64) | optional | The average latency for all packets. |
-| latency_max_ns | [uint64](#uint64) | optional | The max latency for any packet |
-| latency_50_ns | [uint64](#uint64) | optional | The 50th percentile latency over all packets |
-| latency_99_ns | [uint64](#uint64) | optional | The 99th percentile latency over all packets. |
-| jitter_min_ns | [uint64](#uint64) | optional | The minimum observed jitter. |
-| jitter_avg_ns | [uint64](#uint64) | optional | The average observed jitter. |
-| jitter_max_ns | [uint64](#uint64) | optional | The max observed jitter. |
-| jitter_50_ns | [uint64](#uint64) | optional | The 50th percentile of jitter. |
-| jitter_99_ns | [uint64](#uint64) | optional | The 99th percentile of jitter. |
+| packets | [uint64](#uint64) | optional | Total # of packets seen by this module. |
+| bits | [uint64](#uint64) | optional | Total # of bits seen by this module. |
+| latency | [Measure.GetSummaryResponse.Histogram](#bess.pb.Measure.GetSummaryResponse.Histogram) | optional |  |
+| jitter | [Measure.GetSummaryResponse.Histogram](#bess.pb.Measure.GetSummaryResponse.Histogram) | optional |  |
+
+
+
+<a name="bess.pb.Measure.GetSummaryResponse.Histogram"/>
+
+### Measure.GetSummaryResponse.Histogram
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| count | [uint64](#uint64) | optional | Total # of measured data points, including above_range |
+| above_range | [uint64](#uint64) | optional | # of data points for the "too large value" bucket |
+| min_ns | [uint64](#uint64) | optional |  |
+| avg_ns | [uint64](#uint64) | optional |  |
+| max_ns | [uint64](#uint64) | optional |  |
+| total_ns | [uint64](#uint64) | optional |  |
+| percentile_values_ns | [uint64](#uint64) | repeated |  |
 
 
 
@@ -888,17 +914,42 @@ __Output Gates__: 0
 
 
 
-<a name="bess.pb.RandomDrop()"/>
+<a name="bess.pb.RandomSplit()"/>
 
-### RandomDrop()
-The RandomDrop module randomly drops packets with a pre-defined probability.
+### RandomSplit()
+The RandomSplit module randomly split/drop packets
 
 __InputGates__: 1
-__Output_Gates__: 1
+__Output Gates__: many (configurable)
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| drop_rate | [double](#double) | optional |  |
+| drop_rate | [double](#double) | optional | Probability of dropping packet. |
+| gates | [int64](#int64) | repeated | A list of gate numbers to split the traffic. |
+
+
+
+<a name="bess.pb.RandomSplit.SetDroprate()"/>
+
+### RandomSplit.SetDroprate()
+The RandomSplit module has a function `set_droprate(...)` which specifies
+the probability of dropping packets
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| drop_rate | [double](#double) | optional | Probability of dropping packet. |
+
+
+
+<a name="bess.pb.RandomSplit.SetGates()"/>
+
+### RandomSplit.SetGates()
+The RandomSplit module has a function `set_gates(...)` which changes
+the total number of output gates in the module.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| gates | [int64](#int64) | repeated | A list of gate numbers to split the traffic. |
 
 
 
