@@ -264,6 +264,20 @@ Example use in bessctl: `setDefaultGate(gate=2)`
 
 
 
+<a name="bess.pb.ExactMatchConfig"/>
+
+### ExactMatchConfig
+ExactMatchConfig represents the current runtime configuration
+of an ExactMatch module, as returned by get_runtime_config and
+set by set_runtime_config.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| default_gate | [uint64](#uint64) | optional |  |
+| rules | [ExactMatch.Add()](#bess.pb.ExactMatch.Add()) | repeated |  |
+
+
+
 <a name="bess.pb.FlowGen()"/>
 
 ### FlowGen()
