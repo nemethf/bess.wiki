@@ -1437,6 +1437,41 @@ A rule from the WildcardMatch module.
 
 
 
+<a name="bess.pb.WorkerSplit()"/>
+
+### WorkerSplit()
+WorkerSplit splits packets based on the worker calling ProcessBatch(). It has
+two modes.
+1) Packets from worker `x` are mapped to output gate `x`. This is the default
+   mode.
+2) When the `worker_gates` field is set, packets from a worker `x` are mapped
+   to `worker_gates[x]`.  In this mode, packet batches from workers not
+   mapped to an output gate will be dropped.
+
+Calling the `reset` command with an empty `worker_gates` field will revert
+WorkerSplit to the default mode.
+
+__Input Gates__: 1
+__Output Gates__: many
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| worker_gates | [WorkerSplit().WorkerGatesEntry](#bess.pb.WorkerSplit().WorkerGatesEntry) | repeated |  |
+
+
+
+<a name="bess.pb.WorkerSplit().WorkerGatesEntry"/>
+
+### WorkerSplit().WorkerGatesEntry
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| key | [uint32](#uint32) | optional |  |
+| value | [uint32](#uint32) | optional |  |
+
+
+
 
 
 
