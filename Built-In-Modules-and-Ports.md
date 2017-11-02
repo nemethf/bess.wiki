@@ -1397,20 +1397,6 @@ The module WildcardMatch has a command `delete(...)` which removes a rule -- sim
 
 
 
-<a name="bess.pb.WildcardMatch.GetRulesResponse"/>
-
-### WildcardMatch.GetRulesResponse
-The module WildcardMatch has a function `get_rules()` which
-returns the current set of running rules.
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| default_gate | [uint64](#uint64) | optional | The default gate |
-| fields | [Field](#bess.pb.Field) | repeated | The fields provided in initializing WCM |
-| rules | [WildcardMatchRule](#bess.pb.WildcardMatchRule) | repeated | All rules provided via calls to `WilcardMatch.add(...)` |
-
-
-
 <a name="bess.pb.WildcardMatch.SetDefaultGate()"/>
 
 ### WildcardMatch.SetDefaultGate()
@@ -1423,17 +1409,17 @@ the `set_default_gate(...)` function specifies which gate to send this extra tra
 
 
 
-<a name="bess.pb.WildcardMatchRule"/>
+<a name="bess.pb.WildcardMatchConfig"/>
 
-### WildcardMatchRule
-A rule from the WildcardMatch module.
+### WildcardMatchConfig
+WildcardMatchConfig represents the current runtime configuration
+of a WildcardMatch module, as returned by get_runtime_config and
+set by set_runtime_config.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| gate | [uint64](#uint64) | optional | Traffic matching this new rule will be sent to this gate. |
-| priority | [int64](#int64) | optional | If a packet matches multiple rules, the rule with higher priority will be applied. If priorities are equal behavior is undefined. |
-| values | [uint64](#uint64) | repeated | The values to check for in each fieild. |
-| masks | [uint64](#uint64) | repeated | The bitmask for each field -- set 0x0 to ignore the field altogether. |
+| default_gate | [uint64](#uint64) | optional |  |
+| rules | [WildcardMatch.Add()](#bess.pb.WildcardMatch.Add()) | repeated |  |
 
 
 
