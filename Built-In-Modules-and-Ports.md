@@ -109,11 +109,18 @@ __Output Gates__: 1
 <a name="bess.pb.Bypass()"/>
 
 ### Bypass()
-The Bypass module forwards packets without any processing. It requires no parameters to initialize. Bypass is useful primarily for testing and performance evaluation.
+The Bypass module forwards packets by emulating pre-defined packet processing overhead.
+It burns cpu cycles per_batch, per_packet, and per-bytes.
+Bypass is useful primarily for testing and performance evaluation.
 
 __Input Gates__: 1
 __Output Gates__: 1
 
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| cycles_per_batch | [uint32](#uint32) | optional |  |
+| cycles_per_packet | [uint32](#uint32) | optional |  |
+| cycles_per_byte | [uint32](#uint32) | optional |  |
 
 
 
@@ -337,8 +344,8 @@ __Ouptut Gates__: 1
 The GenericEncap module adds a header to packets passing through it.
 Takes a list of fields. Each field is either:
 
- 1. {'size': X, 'value': Y}		(for constant values)
- 2. {'size': X, 'attribute': Y}	(for metadata attributes)
+ 1. {'size': X, 'value': Y}          (for constant values)
+ 2. {'size': X, 'attribute': Y}      (for metadata attributes)
 
 e.g.: GenericEncap([{'size': 4, 'value': 0xdeadbeef},
                     {'size': 2, 'attribute': 'foo'},
