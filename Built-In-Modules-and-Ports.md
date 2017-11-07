@@ -762,7 +762,32 @@ __Output Gates__: 2
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| ext_addrs | [string](#string) | repeated | list of external IP addresses |
+| ext_addrs | [NAT().ExternalAddress](#bess.pb.NAT().ExternalAddress) | repeated | list of external IP addresses |
+
+
+
+<a name="bess.pb.NAT().ExternalAddress"/>
+
+### NAT().ExternalAddress
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| ext_addr | [string](#string) | optional |  |
+| port_ranges | [NAT().PortRange](#bess.pb.NAT().PortRange) | repeated |  |
+
+
+
+<a name="bess.pb.NAT().PortRange"/>
+
+### NAT().PortRange
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| begin | [uint32](#uint32) | optional |  |
+| end | [uint32](#uint32) | optional |  |
+| suspended | [bool](#bool) | optional |  |
 
 
 
