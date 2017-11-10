@@ -1292,8 +1292,11 @@ the module.
 The URLFilter performs TCP reconstruction over a flow and blocks
 connections which mention a banned URL.
 
-__Input Gates__: 1
+__Input Gates__: 2
 __Output Gates__: 2
+
+Note that the add() command takes this same argument, and the
+clear() command takes an empty argument.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
@@ -1310,6 +1313,20 @@ A URL consists of a host and a path.
 | ----- | ---- | ----- | ----------- |
 | host | [string](#string) | optional | Host field, e.g. "www.google.com" |
 | path | [string](#string) | optional | Path prefix, e.g. "/" |
+
+
+
+<a name="bess.pb.UrlFilterConfig"/>
+
+### UrlFilterConfig
+The runtime configuration of a URLFilter is the current
+blacklist.  This means that getting the () gets an *empty*
+list: we assume anyone using get_initial_arg is also using
+get_runtime_config.
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| blacklist | [UrlFilter().Url](#bess.pb.UrlFilter().Url) | repeated |  |
 
 
 
