@@ -882,6 +882,9 @@ size.
 | ----- | ---- | ----- | ----------- |
 | count | [uint64](#uint64) | optional | The number of packets currently in the queue. |
 | size | [uint64](#uint64) | optional | The maximum number of packets the queue can contain. |
+| enqueued | [uint64](#uint64) | optional | total enqueued |
+| dequeued | [uint64](#uint64) | optional | total dequeued |
+| dropped | [uint64](#uint64) | optional | total dropped |
 
 
 
