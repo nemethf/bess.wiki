@@ -382,7 +382,8 @@ An EncapField represents one field in the new packet header.
 
 ### HashLB()
 The HashLB module partitions packets between output gates according to either
-a hash over their MAC src/dst (mode=l2), their IP src/dst (mode=l3), or the full IP/TCP 5-tuple (mode=l4).
+a hash over their MAC src/dst (mode=l2), their IP src/dst (mode=l3), the full
+IP/TCP 5-tuple (mode=l4), or the N-tuple defined by `fields`.
 
 __Input Gates__: 1
 __Output Gates__: many (configurable)
@@ -391,6 +392,7 @@ __Output Gates__: many (configurable)
 | ----- | ---- | ----- | ----------- |
 | gates | [int64](#int64) | repeated | A list of gate numbers over which to partition packets |
 | mode | [string](#string) | optional | The mode (l2, l3, or l4) for the hash function. |
+| fields | [Field](#bess.pb.Field) | repeated | A list of fields that define a custom tuple. |
 
 
 
@@ -410,14 +412,18 @@ Example use in bessctl: `lb.setGates(gates=[0,1,2,3])`
 <a name="bess.pb.HashLB.SetMode()"/>
 
 ### HashLB.SetMode()
-The HashLB module has a command `set_mode(...)` which takes one parameter.
-The mode specifies whether the load balancer will hash over the src/dest ethernet header (l2),
-over the src/dest IP addresses (l3), or over the flow 5-tuple (l4).
+The HashLB module has a command `set_mode(...)` which takes two parameters.
+The `mode` parameter specifies whether the load balancer will hash over the
+src/dest ethernet header (l2), over the src/dest IP addresses (l3), or over
+the flow 5-tuple (l4).  Alternatively, if the `fields` parameter is set, the
+load balancer will hash over the N-tuple with the specified offsets and
+sizes.
 Example use in bessctl: `lb.set_mode('l2')`
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [string](#string) | optional | What fields to hash over, l1, l2, or l3 are only valid values. |
+| mode | [string](#string) | optional | What fields to hash over, l2, l3, and l4 are only valid values. |
+| fields | [Field](#bess.pb.Field) | repeated | A list of fields that define a custom tuple. |
 
 
 
