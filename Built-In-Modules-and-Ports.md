@@ -483,6 +483,20 @@ Example use in bessctl: `myiplookuptable.clear()`
 
 
 
+<a name="bess.pb.IPLookup.Delete()"/>
+
+### IPLookup.Delete()
+The IPLookup module has a command `delete(...)` which takes two paramters.
+This function accepts the routing rules -- CIDR prefix, CIDR prefix length,
+Example use in bessctl: `table.delete(prefix='10.0.0.0', prefix_len=8)`
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| prefix | [string](#string) | optional | The CIDR IP part of the prefix to match |
+| prefix_len | [uint64](#uint64) | optional | The prefix length |
+
+
+
 <a name="bess.pb.L2Forward()"/>
 
 ### L2Forward()
