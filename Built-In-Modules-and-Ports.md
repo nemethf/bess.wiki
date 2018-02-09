@@ -627,16 +627,18 @@ __Output Gates__: 1
 The measure module tracks latencies, packets per second, and other statistics.
 It should be paired with a Timestamp module, which attaches a timestamp to packets.
 The measure module will log how long (in nanoseconds) it has been for each packet it received since it was timsestamped.
-An example of the Measure module in use is in [`bess/bessctl/conf/perftest/latency/bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/latency.bess).
+This module is somewhat experimental and undergoing various changes.
+There is a test for the the Measure module in [`bessctl/module_tests/timestamp.py`](https://github.com/NetSys/bess/blob/master/bessctl/module_tests/timestamp.py).
 
 __Input Gates__: 1
 __Output Gates__: 1
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| warmup | [int64](#int64) | optional | How long to wait, in seconds, between starting the module and taking measurements. |
 | offset | [uint64](#uint64) | optional | Where to store the current time within the packet, offset in bytes. |
 | jitter_sample_prob | [double](#double) | optional | How often the module should sample packets for inter-packet arrival measurements (to measure jitter). |
+| latency_ns_max | [uint64](#uint64) | optional | maximum latency expected, in ns (default 0.1 s) |
+| latency_ns_resolution | [uint32](#uint32) | optional | resolution, in ns (default 100) |
 
 
 
@@ -663,6 +665,11 @@ Optionally, you can also retrieve percentile values by specifying points in
 
 ### Measure.GetSummaryResponse
 The Measure module function `get_summary()` returns the following values.
+Note that the resolution value tells you how grainy the samples are,
+e.g., 100 means that anything from 0-99 ns counts as "0",
+anything from 100-199 counts as "100", and so on.  The average
+is of samples using this graininess, but (being a result of division)
+may not be a multiple of the resolution.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
@@ -683,6 +690,7 @@ The Measure module function `get_summary()` returns the following values.
 | ----- | ---- | ----- | ----------- |
 | count | [uint64](#uint64) | optional | Total # of measured data points, including above_range |
 | above_range | [uint64](#uint64) | optional | # of data points for the "too large value" bucket |
+| resolution_ns | [uint64](#uint64) | optional | resolution of measured data |
 | min_ns | [uint64](#uint64) | optional |  |
 | avg_ns | [uint64](#uint64) | optional |  |
 | max_ns | [uint64](#uint64) | optional |  |
@@ -1260,9 +1268,10 @@ __Output Gates__: many (up to 2^(size * 8))
 <a name="bess.pb.Timestamp()"/>
 
 ### Timestamp()
-The timestamp module takes no parameters. It inserts the current
+The timestamp module takes an offset parameter. It inserts the current
 time in nanoseconds into the packet, to be used for latency measurements
-alongside the Measure module.
+alongside the Measure module.  The default offset is after an IPv4 UDP
+header.
 
 __Input Gates__: 1
 __Output Gates__: 1
