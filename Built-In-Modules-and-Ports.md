@@ -778,15 +778,18 @@ __Output Gates__: 2
 <a name="bess.pb.NAT()"/>
 
 ### NAT()
-The NAT module implements IPv4 address/port translation, rewriting packet
-source addresses with external addresses as specified. Currently only
-supports TCP/UDP/ICMP. Note that address/port in packet payload
-(e.g., FTP, SIP, RTSP, etc.) are NOT translated.
+The NAT module implements Dynamic IPv4 address/port translation,
+rewriting packet source addresses with external addresses as specified,
+and destination addresses for packets on the reverse direction.
+L3/L4 checksums are updated correspondingly.
 To see an example of NAT in use, see:
 [`bess/bessctl/conf/samples/nat.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/nat.bess)
 
-__Input Gates__: 2
-__Output Gates__: 2
+Currently only supports TCP/UDP/ICMP.
+Note that address/port in packet payload (e.g., FTP) are NOT translated.
+
+__Input Gates__: 2 (0 for internal->external, and 1 for external->internal direction)
+__Output Gates__: 2 (same as the input gate)
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
@@ -1262,6 +1265,57 @@ __Output Gates__: many (up to 2^(size * 8))
 | size | [uint64](#uint64) | optional | The size of the value to read in bytes |
 | attribute | [string](#string) | optional | The name of the metadata field to read. |
 | offset | [int64](#int64) | optional | The offset (in bytes) of the data field to read. |
+
+
+
+<a name="bess.pb.StaticNAT()"/>
+
+### StaticNAT()
+Static NAT module implements one-to-one translation of source/destination
+IPv4 addresses. No port number is translated.
+L3/L4 checksums are updated correspondingly.
+To see an example of NAT in use, see:
+[`bess/bessctl/conf/samples/nat.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/nat.bess)
+
+Forward direction (from input gate 0 to output gate 0):
+ - Source IP address is updated, from internal to external address.
+Reverse direction (from input gate 1 to output gate 1):
+ - Destination IP address is updated, from external to internal address.
+If the original address is outside any of the ranges, packets are forwarded
+without NAT.
+
+Note that address in packet payload (e.g., FTP) are NOT translated.
+
+__Input Gates__: 2 (0 for internal->external, and 1 for external->internal direction)
+__Output Gates__: 2 (same as the input gate)
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| pairs | [StaticNAT().AddressRangePair](#bess.pb.StaticNAT().AddressRangePair) | repeated |  |
+
+
+
+<a name="bess.pb.StaticNAT().AddressRange"/>
+
+### StaticNAT().AddressRange
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| start | [string](#string) | optional | first IP address to use |
+| end | [string](#string) | optional | last IP address to use |
+
+
+
+<a name="bess.pb.StaticNAT().AddressRangePair"/>
+
+### StaticNAT().AddressRangePair
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| int_range | [StaticNAT().AddressRange](#bess.pb.StaticNAT().AddressRange) | optional |  |
+| ext_range | [StaticNAT().AddressRange](#bess.pb.StaticNAT().AddressRange) | optional | should be the same size as int_range |
 
 
 
