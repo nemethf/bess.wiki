@@ -97,7 +97,7 @@ This command removes all filters from the module.
 
 ### Buffer()
 The Buffer module takes no parameters to initialize (ie, `Buffer()` is sufficient to create one).
-Buffer accepts packets and stores them; it may forard them to the next module only after it has
+Buffer accepts packets and stores them; it may forward them to the next module only after it has
 received enough packets to fill an entire PacketBatch.
 
 __Input Gates__: 1
@@ -130,6 +130,7 @@ __Output Gates__: 1
 The Module DRR provides fair scheduling of flows based on a quantum which is
 number of bytes allocated to each flow on each round of going through all flows.
 Examples can be found [./bessctl/conf/samples/drr.bess]
+
 __Input_Gates__: 1
 __Output_Gates__:  1
 
@@ -225,7 +226,7 @@ __Output Gates__: many (configurable)
 The ExactMatch module has a command `add(...)` that takes two parameters.
 The ExactMatch initializer specifies what fields in a packet to inspect; add() specifies
 which values to check for over these fields.
-add() inserts a new rule into the ExactMatch module such that traffic matching i
+add() inserts a new rule into the ExactMatch module such that traffic matching
 that bytestring will be forwarded
 out a specified gate.
 Example use: `add(fields=[aton('12.3.4.5'), aton('5.4.3.2')], gate=2)`
@@ -347,12 +348,12 @@ Takes a list of fields. Each field is either:
  1. {'size': X, 'value': Y}          (for constant values)
  2. {'size': X, 'attribute': Y}      (for metadata attributes)
 
-e.g.: GenericEncap([{'size': 4, 'value': 0xdeadbeef},
-                    {'size': 2, 'attribute': 'foo'},
-                    {'size': 2, 'value': 0x1234}])
+e.g.: `GenericEncap([{'size': 4, 'value': 0xdeadbeef},
+                     {'size': 2, 'attribute': 'foo'},
+                     {'size': 2, 'value': 0x1234}])`
 will prepend a 8-byte header:
-   de ad be ef <xx> <xx> 12 34
-where the 2-byte <xx> <xx> comes from the value of metadata attribute 'foo'
+   `de ad be ef <xx> <xx> 12 34`
+where the 2-byte `<xx> <xx>` comes from the value of metadata attribute `'foo'`
 for each packet.
 An example script using GenericEncap is in [`bess/bessctl/conf/samples/generic_encap.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/generic_encap.bess).
 
@@ -382,8 +383,8 @@ An EncapField represents one field in the new packet header.
 
 ### HashLB()
 The HashLB module partitions packets between output gates according to either
-a hash over their MAC src/dst (mode=l2), their IP src/dst (mode=l3), the full
-IP/TCP 5-tuple (mode=l4), or the N-tuple defined by `fields`.
+a hash over their MAC src/dst (`mode='l2'`), their IP src/dst (`mode='l3'`), the full
+IP/TCP 5-tuple (`mode='l4'`), or the N-tuple defined by `fields`.
 
 __Input Gates__: 1
 __Output Gates__: many (configurable)
@@ -391,7 +392,7 @@ __Output Gates__: many (configurable)
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | gates | [int64](#int64) | repeated | A list of gate numbers over which to partition packets |
-| mode | [string](#string) | optional | The mode (l2, l3, or l4) for the hash function. |
+| mode | [string](#string) | optional | The mode (`'l2'`, `'l3'`, or `'l4'`) for the hash function. |
 | fields | [Field](#bess.pb.Field) | repeated | A list of fields that define a custom tuple. |
 
 
@@ -414,15 +415,15 @@ Example use in bessctl: `lb.setGates(gates=[0,1,2,3])`
 ### HashLB.SetMode()
 The HashLB module has a command `set_mode(...)` which takes two parameters.
 The `mode` parameter specifies whether the load balancer will hash over the
-src/dest ethernet header (l2), over the src/dest IP addresses (l3), or over
-the flow 5-tuple (l4).  Alternatively, if the `fields` parameter is set, the
+src/dest ethernet header (`'l2'`), over the src/dest IP addresses (`'l3'`), or over
+the flow 5-tuple (`'l4'`).  Alternatively, if the `fields` parameter is set, the
 load balancer will hash over the N-tuple with the specified offsets and
 sizes.
 Example use in bessctl: `lb.set_mode('l2')`
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [string](#string) | optional | What fields to hash over, l2, l3, and l4 are only valid values. |
+| mode | [string](#string) | optional | What fields to hash over, `'l2'`, `'l3'`, and `'l4'` are only valid values. |
 | fields | [Field](#bess.pb.Field) | repeated | A list of fields that define a custom tuple. |
 
 
@@ -626,7 +627,7 @@ __Output Gates__: 1
 ### Measure()
 The measure module tracks latencies, packets per second, and other statistics.
 It should be paired with a Timestamp module, which attaches a timestamp to packets.
-The measure module will log how long (in nanoseconds) it has been for each packet it received since it was timsestamped.
+The measure module will log how long (in nanoseconds) it has been for each packet it received since it was timestamped.
 This module is somewhat experimental and undergoing various changes.
 There is a test for the the Measure module in [`bessctl/module_tests/timestamp.py`](https://github.com/NetSys/bess/blob/master/bessctl/module_tests/timestamp.py).
 
@@ -922,7 +923,7 @@ size.
 <a name="bess.pb.Queue.SetBurst()"/>
 
 ### Queue.SetBurst()
-The module QueueInc has a function `set_burst(...)` that allows you to specify
+The module Queue has a function `set_burst(...)` that allows you to specify
 the maximum number of packets to be stored in a single PacketBatch released
 by the module.
 
@@ -935,7 +936,7 @@ by the module.
 <a name="bess.pb.Queue.SetSize()"/>
 
 ### Queue.SetSize()
-The module QueueInc has a function `set_size(...)` that allows specifying the
+The module Queue has a function `set_size(...)` that allows specifying the
 size of the queue in total number of packets.
 
 | Field | Type | Label | Description |
@@ -947,7 +948,7 @@ size of the queue in total number of packets.
 <a name="bess.pb.QueueInc()"/>
 
 ### QueueInc()
-The QueueInc produces input packets from a physical or virtual port.
+The module QueueInc produces input packets from a physical or virtual port.
 Unlike PortInc, it supports multiqueue ports.
 For details on how to configure QueueInc with DPDK, virtualports,
 libpcap, etc, see the sidebar in the wiki.
@@ -1056,7 +1057,7 @@ in each packet processed.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| offset | [int64](#int64) | optional | Offset in bytes for where to rewrite. |
+| offset | [int64](#int64) | optional | Offset in bytes of where to rewrite. |
 | size | [uint64](#uint64) | optional | The number of bytes to write. |
 | min | [uint64](#uint64) | optional | The minimum value to insert into the packet. |
 | max | [uint64](#uint64) | optional | The maximum value to insert into the packet. |
@@ -1136,7 +1137,7 @@ __Output Gates__: many (configurable)
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | gates | [int64](#int64) | repeated | A list of gate numbers to split packets across. |
-| mode | [string](#string) | optional | Whether to split across gate with every 'packet' or every 'batch'. |
+| mode | [string](#string) | optional | Whether to split across gate with every `'packet'` or every `'batch'`. |
 
 
 
@@ -1160,7 +1161,7 @@ to balance traffic across gates per-packet or per-batch.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [string](#string) | optional | whether to perform 'packet' or 'batch' round robin partitioning. |
+| mode | [string](#string) | optional | whether to perform `'packet'` or `'batch'` round robin partitioning. |
 
 
 
@@ -1195,7 +1196,7 @@ metadata_value = (packet_value >> `rshift_bits`) & `mask`.
 | value_int | [uint64](#uint64) | optional | An integer value to store in the packet (host-order). |
 | value_bin | [bytes](#bytes) | optional | A binary value to store in the packet (host-order). |
 | offset | [int32](#int32) | optional | An index in the packet data to store copy into the metadata attribute. |
-| mask | [bytes](#bytes) | optional | An array of bit masks to apply to each of the bytes copied starting from `offset`. If empty, the mask [0xFF,....,0xFF] will be used. |
+| mask | [bytes](#bytes) | optional | An array of bit masks to apply to each of the bytes copied starting from `offset`. If empty, the mask `[0xFF,....,0xFF]` will be used. |
 | rshift_bits | [int32](#int32) | optional | The number of bits to shift the value at `offset` by before masking. Must be a multiple of 8. Positive and negative values represent right and left shifts respectively. |
 
 
@@ -1216,6 +1217,9 @@ __Output Gates__: 0
 ### Source()
 The Source module generates packets with no payload contents.
 
+__Input Gates__: 0
+__Output Gates__: 1
+
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | pkt_size | [uint64](#uint64) | optional | The size (in bytes) of packet data to produce. |
@@ -1228,9 +1232,6 @@ The Source module generates packets with no payload contents.
 The Source module has a function `set_burst(...)` which
 specifies the maximum number of packets to release in a single packetbatch
 from the module.
-
-__Input Gates__: 0
-__Output Gates__: 1
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
@@ -1444,7 +1445,7 @@ __Output Gates__: 1
 <a name="bess.pb.VLANSplit()"/>
 
 ### VLANSplit()
-Splits packets across output gates according to VLAN id (e.g., id 3 goes out gate 3.
+Splits packets across output gates according to VLAN id (e.g., id 3 goes out gate 3).
 
 __Input Gates__: 1
 __Output Gates__: many
@@ -1481,8 +1482,8 @@ __Output Gates__: 1
 
 ### WildcardMatch()
 The WildcardMatch module matches over multiple fields in a packet and
-pushes packets that do match out specified gate, and those that don't out a default
-gate. WildcardMatch is initialized wtih the fields it should inspect over,
+pushes packets that do match out a specified gate, and those that don't out a default
+gate. WildcardMatch is initialized with the fields it should inspect over,
 rules are added via the `add(...)` function.
 An example of WildcardMatch is in [`bess/bessctl/conf/samples/wildcardmatch.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/wildcardmatch.bess)
 
@@ -1506,8 +1507,8 @@ into the WildcardMatch module. For an example of code using WilcardMatch see
 | ----- | ---- | ----- | ----------- |
 | gate | [uint64](#uint64) | optional | Traffic matching this new rule will be sent to this gate. |
 | priority | [int64](#int64) | optional | If a packet matches multiple rules, the rule with higher priority will be applied. If priorities are equal behavior is undefined. |
-| values | [FieldData](#bess.pb.FieldData) | repeated | The values to check for in each fieild. |
-| masks | [FieldData](#bess.pb.FieldData) | repeated | The bitmask for each field -- set 0x0 to ignore the field altogether. |
+| values | [FieldData](#bess.pb.FieldData) | repeated | The values to check for in each field. |
+| masks | [FieldData](#bess.pb.FieldData) | repeated | The bitmask for each field -- set `0x0` to ignore the field altogether. |
 
 
 
