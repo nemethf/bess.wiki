@@ -1168,6 +1168,11 @@ Enable/Disable a global ResumeHook.
 | name | [string](#string) |  | Name of port |
 | driver | [string](#string) |  | Name of port driver. |
 | mac_addr | [string](#string) |  | MAC address of the port |
+| num_inc_q | [uint64](#uint64) |  | Number of incoming/RX queues (Ext -&gt; BESS). |
+| num_out_q | [uint64](#uint64) |  | Number of outgoind/TX queues (BESS -&gt; Ext). |
+| size_inc_q | [uint64](#uint64) |  | Size of each incoming queue (# of packets). |
+| size_out_q | [uint64](#uint64) |  | Size of each incoming queue (# of packets). |
+| driver_arg | [google.protobuf.Any](#google.protobuf.Any) |  | Driver specific argument that was used for port initialization. See port_msg.proto |
 
 
 
