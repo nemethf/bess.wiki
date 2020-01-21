@@ -1,97 +1,8 @@
 __This text is auto-generated from comments in the module code.  To edit the contents of this page, please edit the comments in `bess/protobuf` in the main BESS repository.__  To see how this page is automatically re-generated after each commit, check out [this repository](https://github.com/nemethf/bess-doc2wiki).
 # Protocol Documentation
-<a name="top"/>
+<a name="top"></a>
 
 ## Table of Contents
-
-- [bess_msg.proto](#bess_msg.proto)
-    - [AddTcRequest](#bess.pb.AddTcRequest)
-    - [AddWorkerRequest](#bess.pb.AddWorkerRequest)
-    - [CheckSchedulingConstraintsResponse](#bess.pb.CheckSchedulingConstraintsResponse)
-    - [CheckSchedulingConstraintsResponse.ViolatingClass](#bess.pb.CheckSchedulingConstraintsResponse.ViolatingClass)
-    - [CheckSchedulingConstraintsResponse.ViolatingModule](#bess.pb.CheckSchedulingConstraintsResponse.ViolatingModule)
-    - [.Request](#bess.pb..Request)
-    - [.Response](#bess.pb..Response)
-    - [ConfigureGateHookRequest](#bess.pb.ConfigureGateHookRequest)
-    - [ConfigureGateHookResponse](#bess.pb.ConfigureGateHookResponse)
-    - [ConfigureResumeHookRequest](#bess.pb.ConfigureResumeHookRequest)
-    - [ConnectModulesRequest](#bess.pb.ConnectModulesRequest)
-    - [CreateModuleRequest](#bess.pb.CreateModuleRequest)
-    - [CreateModuleResponse](#bess.pb.CreateModuleResponse)
-    - [CreatePortRequest](#bess.pb.CreatePortRequest)
-    - [CreatePortResponse](#bess.pb.CreatePortResponse)
-    - [DestroyModuleRequest](#bess.pb.DestroyModuleRequest)
-    - [DestroyPortRequest](#bess.pb.DestroyPortRequest)
-    - [DestroyWorkerRequest](#bess.pb.DestroyWorkerRequest)
-    - [DisconnectModulesRequest](#bess.pb.DisconnectModulesRequest)
-    - [DumpMempoolRequest](#bess.pb.DumpMempoolRequest)
-    - [DumpMempoolResponse](#bess.pb.DumpMempoolResponse)
-    - [EmptyRequest](#bess.pb.EmptyRequest)
-    - [EmptyResponse](#bess.pb.EmptyResponse)
-    - [GateHook.Request](#bess.pb.GateHook.Request)
-    - [GateHookInfo](#bess.pb.GateHookInfo)
-    - [GetDriverInfoRequest](#bess.pb.GetDriverInfoRequest)
-    - [GetDriverInfoResponse](#bess.pb.GetDriverInfoResponse)
-    - [GetGateHookClassInfoRequest](#bess.pb.GetGateHookClassInfoRequest)
-    - [GetGateHookClassInfoResponse](#bess.pb.GetGateHookClassInfoResponse)
-    - [GetLinkStatusRequest](#bess.pb.GetLinkStatusRequest)
-    - [GetLinkStatusResponse](#bess.pb.GetLinkStatusResponse)
-    - [GetMclassInfoRequest](#bess.pb.GetMclassInfoRequest)
-    - [GetMclassInfoResponse](#bess.pb.GetMclassInfoResponse)
-    - [GetModuleInfoRequest](#bess.pb.GetModuleInfoRequest)
-    - [GetModuleInfoResponse](#bess.pb.GetModuleInfoResponse)
-    - [GetModuleInfoResponse.Attribute](#bess.pb.GetModuleInfoResponse.Attribute)
-    - [GetModuleInfoResponse.GateHook](#bess.pb.GetModuleInfoResponse.GateHook)
-    - [GetModuleInfoResponse.IGate](#bess.pb.GetModuleInfoResponse.IGate)
-    - [GetModuleInfoResponse.OGate](#bess.pb.GetModuleInfoResponse.OGate)
-    - [GetPortConfRequest](#bess.pb.GetPortConfRequest)
-    - [GetPortConfResponse](#bess.pb.GetPortConfResponse)
-    - [GetPortStatsRequest](#bess.pb.GetPortStatsRequest)
-    - [GetPortStatsResponse](#bess.pb.GetPortStatsResponse)
-    - [GetPortStatsResponse.Stat](#bess.pb.GetPortStatsResponse.Stat)
-    - [GetTcStatsRequest](#bess.pb.GetTcStatsRequest)
-    - [GetTcStatsResponse](#bess.pb.GetTcStatsResponse)
-    - [ImportPluginRequest](#bess.pb.ImportPluginRequest)
-    - [ListDriversResponse](#bess.pb.ListDriversResponse)
-    - [ListGateHookClassResponse](#bess.pb.ListGateHookClassResponse)
-    - [ListGateHooksResponse](#bess.pb.ListGateHooksResponse)
-    - [ListMclassResponse](#bess.pb.ListMclassResponse)
-    - [ListModulesResponse](#bess.pb.ListModulesResponse)
-    - [ListModulesResponse.Module](#bess.pb.ListModulesResponse.Module)
-    - [ListPluginsResponse](#bess.pb.ListPluginsResponse)
-    - [ListPortsResponse](#bess.pb.ListPortsResponse)
-    - [ListPortsResponse.Port](#bess.pb.ListPortsResponse.Port)
-    - [ListTcsRequest](#bess.pb.ListTcsRequest)
-    - [ListTcsResponse](#bess.pb.ListTcsResponse)
-    - [ListTcsResponse.TrafficClassStatus](#bess.pb.ListTcsResponse.TrafficClassStatus)
-    - [ListWorkersResponse](#bess.pb.ListWorkersResponse)
-    - [ListWorkersResponse.WorkerStatus](#bess.pb.ListWorkersResponse.WorkerStatus)
-    - [MempoolDump](#bess.pb.MempoolDump)
-    - [PauseWorkerRequest](#bess.pb.PauseWorkerRequest)
-    - [Pcapng()](#bess.pb.Pcapng())
-    - [PortConf](#bess.pb.PortConf)
-    - [ResumeWorkerRequest](#bess.pb.ResumeWorkerRequest)
-    - [SetPortConfRequest](#bess.pb.SetPortConfRequest)
-    - [Tcpdump()](#bess.pb.Tcpdump())
-    - [Track()](#bess.pb.Track())
-    - [TrafficClass](#bess.pb.TrafficClass)
-    - [TrafficClass.LimitEntry](#bess.pb.TrafficClass.LimitEntry)
-    - [TrafficClass.MaxBurstEntry](#bess.pb.TrafficClass.MaxBurstEntry)
-    - [UnloadPluginRequest](#bess.pb.UnloadPluginRequest)
-    - [UpdateTcParamsRequest](#bess.pb.UpdateTcParamsRequest)
-    - [UpdateTcParentRequest](#bess.pb.UpdateTcParentRequest)
-    - [VersionResponse](#bess.pb.VersionResponse)
-  
-  
-  
-  
-
-- [error.proto](#error.proto)
-    - [Error](#bess.pb.Error)
-  
-  
-  
-  
 
 - [module_msg.proto](#module_msg.proto)
     - [ACL()](#bess.pb.ACL())
@@ -209,13 +120,6 @@ __This text is auto-generated from comments in the module code.  To edit the con
   
   
 
-- [service.proto](#service.proto)
-  
-  
-  
-    - [BESSControl](#bess.pb.BESSControl)
-  
-
 - [util_msg.proto](#util_msg.proto)
     - [Field](#bess.pb.Field)
     - [FieldData](#bess.pb.FieldData)
@@ -228,1366 +132,14 @@ __This text is auto-generated from comments in the module code.  To edit the con
 
 
 
-<a name="bess_msg.proto"/>
-<p align="right"><a href="#top">Top</a></p>
-
-## bess_msg.proto
-
-
-
-<a name="bess.pb.AddTcRequest"/>
-
-### AddTcRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| class | [TrafficClass](#bess.pb.TrafficClass) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.AddWorkerRequest"/>
-
-### AddWorkerRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| wid | [int64](#int64) |  | Worker ID to be added |
-| core | [int64](#int64) |  | CPU core ID on which the worker would run |
-| scheduler | [string](#string) |  | Empty string denotes default scheduler. |
-
-
-
-
-
-
-<a name="bess.pb.CheckSchedulingConstraintsResponse"/>
-
-### CheckSchedulingConstraintsResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| fatal | [bool](#bool) |  |  |
-| violations | [CheckSchedulingConstraintsResponse.ViolatingClass](#bess.pb.CheckSchedulingConstraintsResponse.ViolatingClass) | repeated |  |
-| modules | [CheckSchedulingConstraintsResponse.ViolatingModule](#bess.pb.CheckSchedulingConstraintsResponse.ViolatingModule) | repeated |  |
-
-
-
-
-
-
-<a name="bess.pb.CheckSchedulingConstraintsResponse.ViolatingClass"/>
-
-### CheckSchedulingConstraintsResponse.ViolatingClass
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  |  |
-| constraint | [int32](#int32) |  |  |
-| assigned_node | [int32](#int32) |  |  |
-| assigned_core | [int32](#int32) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.CheckSchedulingConstraintsResponse.ViolatingModule"/>
-
-### CheckSchedulingConstraintsResponse.ViolatingModule
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="bess.pb..Request"/>
-
-### .Request
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of module/port/driver |
-| cmd | [string](#string) |  | Name of command |
-| arg | [google.protobuf.Any](#google.protobuf.Any) |  | . argument |
-
-
-
-
-
-
-<a name="bess.pb..Response"/>
-
-### .Response
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| data | [google.protobuf.Any](#google.protobuf.Any) |  | . response (see *_msg.proto) |
-
-
-
-
-
-
-<a name="bess.pb.ConfigureGateHookRequest"/>
-
-### ConfigureGateHookRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| hook | [GateHookInfo](#bess.pb.GateHookInfo) |  |  |
-| enable | [bool](#bool) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.ConfigureGateHookResponse"/>
-
-### ConfigureGateHookResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| name | [string](#string) |  | Name of the created gatehook (specified or default one) |
-
-
-
-
-
-
-<a name="bess.pb.ConfigureResumeHookRequest"/>
-
-### ConfigureResumeHookRequest
-Enable/Disable a global ResumeHook.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| hook_name | [string](#string) |  | Name of the hook |
-| enable | [bool](#bool) |  | Installs the hook if True, else uninstalls |
-| arg | [google.protobuf.Any](#google.protobuf.Any) |  | Hook-specific arguments |
-
-
-
-
-
-
-<a name="bess.pb.ConnectModulesRequest"/>
-
-### ConnectModulesRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| m1 | [string](#string) |  | Name of &#34;previous&#34; module name |
-| m2 | [string](#string) |  | name of &#34;next&#34; module name |
-| ogate | [uint64](#uint64) |  | m1&#39;s output gate ID |
-| igate | [uint64](#uint64) |  | m2&#39;s input gate ID |
-| skip_default_hooks | [bool](#bool) |  | If true do not attach default hooks at the input/output gate. / (Currently, the only default hook is the &#34;Track&#34; hook at the ogate) |
-
-
-
-
-
-
-<a name="bess.pb.CreateModuleRequest"/>
-
-### CreateModuleRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of the module to create. Every module must have a unique name. / If not specified, a default name will be assigned / (returned via CreateModuleResponse for future reference). |
-| mclass | [string](#string) |  | Name of module type. Must be specified. |
-| arg | [google.protobuf.Any](#google.protobuf.Any) |  | Protobuf message to be used for module initialization. / See module_msg.proto for the argument message types. |
-
-
-
-
-
-
-<a name="bess.pb.CreateModuleResponse"/>
-
-### CreateModuleResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| name | [string](#string) |  | Name of the created module (specified or default one) |
-
-
-
-
-
-
-<a name="bess.pb.CreatePortRequest"/>
-
-### CreatePortRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of the port to create. Every port must have a unique name. / If not specified, a default name will be assigned / (returned via CreatePortResponse for future reference). |
-| driver | [string](#string) |  | Name of port driver. Must be specified. |
-| num_inc_q | [uint64](#uint64) |  | Number of incoming/RX queues (Ext -&gt; BESS). Default is 1 |
-| num_out_q | [uint64](#uint64) |  | Number of outgoind/TX queues (BESS -&gt; Ext). Default is 1 |
-| size_inc_q | [uint64](#uint64) |  | Size of each incoming queue (# of packets). / If not set (0), a driver-specific default value will be used. |
-| size_out_q | [uint64](#uint64) |  | Size of each incoming queue (# of packets). / If not set (0), a driver-specific default value will be used. |
-| arg | [google.protobuf.Any](#google.protobuf.Any) |  | Driver specific argument for port initialization. See port_msg.proto |
-
-
-
-
-
-
-<a name="bess.pb.CreatePortResponse"/>
-
-### CreatePortResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| name | [string](#string) |  | Name of the created port (specified or default one) |
-| mac_addr | [string](#string) |  | Port MAC address (specified or default one) |
-
-
-
-
-
-
-<a name="bess.pb.DestroyModuleRequest"/>
-
-### DestroyModuleRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of module to remove |
-
-
-
-
-
-
-<a name="bess.pb.DestroyPortRequest"/>
-
-### DestroyPortRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of port |
-
-
-
-
-
-
-<a name="bess.pb.DestroyWorkerRequest"/>
-
-### DestroyWorkerRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| wid | [int64](#int64) |  | Worker ID |
-
-
-
-
-
-
-<a name="bess.pb.DisconnectModulesRequest"/>
-
-### DisconnectModulesRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of previous module |
-| ogate | [uint64](#uint64) |  | Output gate ID of previous module |
-
-
-
-
-
-
-<a name="bess.pb.DumpMempoolRequest"/>
-
-### DumpMempoolRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| socket | [int32](#int32) |  | ID of the socket whose mempool should be dumped. -1 for all sockets |
-
-
-
-
-
-
-<a name="bess.pb.DumpMempoolResponse"/>
-
-### DumpMempoolResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| dumps | [MempoolDump](#bess.pb.MempoolDump) | repeated | The list of requested mempool dumps |
-
-
-
-
-
-
-<a name="bess.pb.EmptyRequest"/>
-
-### EmptyRequest
-
-
-
-
-
-
-
-<a name="bess.pb.EmptyResponse"/>
-
-### EmptyResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  | Contains a non-zero error code and a non-empty message if and only if / there has been an error |
-
-
-
-
-
-
-<a name="bess.pb.GateHook.Request"/>
-
-### GateHook.Request
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| hook | [GateHookInfo](#bess.pb.GateHookInfo) |  | N.B.: this includes the command argument |
-| cmd | [string](#string) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.GateHookInfo"/>
-
-### GateHookInfo
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| class_name | [string](#string) |  | Name of the hook class |
-| hook_name | [string](#string) |  | Name of the hook |
-| module_name | [string](#string) |  | Name of module |
-| igate | [int64](#int64) |  | Input gate index. All input gates if -1 |
-| ogate | [int64](#int64) |  | Output gate index. All output gates if -1 |
-| arg | [google.protobuf.Any](#google.protobuf.Any) |  | Hook-specific arguments |
-
-
-
-
-
-
-<a name="bess.pb.GetDriverInfoRequest"/>
-
-### GetDriverInfoRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| driver_name | [string](#string) |  | Name of port driver |
-
-
-
-
-
-
-<a name="bess.pb.GetDriverInfoResponse"/>
-
-### GetDriverInfoResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| name | [string](#string) |  | Name of port driver |
-| help | [string](#string) |  | 1-line description of the driver |
-| commands | [string](#string) | repeated | List of supported commands (TODO) |
-
-
-
-
-
-
-<a name="bess.pb.GetGateHookClassInfoRequest"/>
-
-### GetGateHookClassInfoRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of gatehook type |
-
-
-
-
-
-
-<a name="bess.pb.GetGateHookClassInfoResponse"/>
-
-### GetGateHookClassInfoResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| name | [string](#string) |  | Name of gatehook type |
-| help | [string](#string) |  | 1=line description of the gatehook type |
-| cmds | [string](#string) | repeated | List of commands supported by the gatehook |
-| cmd_args | [string](#string) | repeated | Corresponding Protobuf message types |
-
-
-
-
-
-
-<a name="bess.pb.GetLinkStatusRequest"/>
-
-### GetLinkStatusRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | name of the port to query |
-
-
-
-
-
-
-<a name="bess.pb.GetLinkStatusResponse"/>
-
-### GetLinkStatusResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| speed | [uint32](#uint32) |  | speed in mbps: 1000, 40000, etc. 0 for vports |
-| full_duplex | [bool](#bool) |  | full-duplex enabled? |
-| autoneg | [bool](#bool) |  | auto-negotiated speed and duplex? |
-| link_up | [bool](#bool) |  | link up? |
-
-
-
-
-
-
-<a name="bess.pb.GetMclassInfoRequest"/>
-
-### GetMclassInfoRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of module type |
-
-
-
-
-
-
-<a name="bess.pb.GetMclassInfoResponse"/>
-
-### GetMclassInfoResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| name | [string](#string) |  | Name of module type |
-| help | [string](#string) |  | 1=line description of the module type |
-| cmds | [string](#string) | repeated | List of commands supported by the module |
-| cmd_args | [string](#string) | repeated | Corresponding Protobuf message types |
-
-
-
-
-
-
-<a name="bess.pb.GetModuleInfoRequest"/>
-
-### GetModuleInfoRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of module to query |
-
-
-
-
-
-
-<a name="bess.pb.GetModuleInfoResponse"/>
-
-### GetModuleInfoResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| name | [string](#string) |  | Name of module |
-| mclass | [string](#string) |  | Module type |
-| desc | [string](#string) |  | Current status of module as a short, 1-line string |
-| igates | [GetModuleInfoResponse.IGate](#bess.pb.GetModuleInfoResponse.IGate) | repeated | List of connected input gates |
-| ogates | [GetModuleInfoResponse.OGate](#bess.pb.GetModuleInfoResponse.OGate) | repeated | List of connected output gates |
-| metadata | [GetModuleInfoResponse.Attribute](#bess.pb.GetModuleInfoResponse.Attribute) | repeated | List of metadata used by the module |
-| deadends | [uint64](#uint64) |  | Number of packets deadended or explicitly dropped by this module |
-
-
-
-
-
-
-<a name="bess.pb.GetModuleInfoResponse.Attribute"/>
-
-### GetModuleInfoResponse.Attribute
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of per-packet metadata attribute |
-| size | [uint64](#uint64) |  | Size of attribute (in bytes) |
-| mode | [string](#string) |  | &#34;read&#34;, &#34;write&#34;, or &#34;update&#34; |
-| offset | [int64](#int64) |  | (internal debugging purpose only) |
-
-
-
-
-
-
-<a name="bess.pb.GetModuleInfoResponse.GateHook"/>
-
-### GetModuleInfoResponse.GateHook
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| class_name | [string](#string) |  | gate hook class_name and |
-| hook_name | [string](#string) |  | gate hook name |
-
-
-
-
-
-
-<a name="bess.pb.GetModuleInfoResponse.IGate"/>
-
-### GetModuleInfoResponse.IGate
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| igate | [uint64](#uint64) |  | Input gate ID |
-| ogates | [GetModuleInfoResponse.IGate.OGate](#bess.pb.GetModuleInfoResponse.IGate.OGate) | repeated | The list of upstream output gates |
-| cnt | [uint64](#uint64) |  | # of packet batches seen |
-| pkts | [uint64](#uint64) |  | # of packets seen |
-| bytes | [uint64](#uint64) |  | # of bytes seen |
-| timestamp | [double](#double) |  | The time that cnt/pkts counters were read |
-| gatehooks | [GetModuleInfoResponse.GateHook](#bess.pb.GetModuleInfoResponse.GateHook) | repeated | List of gate hook |
-
-
-
-
-
-
-<a name="bess.pb.GetModuleInfoResponse.OGate"/>
-
-### GetModuleInfoResponse.OGate
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| ogate | [uint64](#uint64) |  | Output gate ID |
-| cnt | [uint64](#uint64) |  | # of packet batches seen |
-| pkts | [uint64](#uint64) |  | # of packets seen |
-| bytes | [uint64](#uint64) |  | # of bytes seen |
-| timestamp | [double](#double) |  | The time thatcnt/pkts counters were read |
-| name | [string](#string) |  | Name of the &#34;next&#34; module it connects to |
-| igate | [uint64](#uint64) |  | Input gate ID of the &#34;next&#34; module |
-| gatehooks | [GetModuleInfoResponse.GateHook](#bess.pb.GetModuleInfoResponse.GateHook) | repeated | List of gate hook |
-
-
-
-
-
-
-<a name="bess.pb.GetPortConfRequest"/>
-
-### GetPortConfRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of port |
-
-
-
-
-
-
-<a name="bess.pb.GetPortConfResponse"/>
-
-### GetPortConfResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| conf | [PortConf](#bess.pb.PortConf) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.GetPortStatsRequest"/>
-
-### GetPortStatsRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of port |
-
-
-
-
-
-
-<a name="bess.pb.GetPortStatsResponse"/>
-
-### GetPortStatsResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| inc | [GetPortStatsResponse.Stat](#bess.pb.GetPortStatsResponse.Stat) |  | Port stats for incoming (Ext -&gt; BESS) direction. |
-| out | [GetPortStatsResponse.Stat](#bess.pb.GetPortStatsResponse.Stat) |  | Port stats for outgoing (BESS -&gt; Ext) direction. |
-| timestamp | [double](#double) |  | Time that stat counters were read. |
-
-
-
-
-
-
-<a name="bess.pb.GetPortStatsResponse.Stat"/>
-
-### GetPortStatsResponse.Stat
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| packets | [uint64](#uint64) |  | Number of objects that have been successfully sent/received. / All counters shows the accumulated value since port initialization. |
-| dropped | [uint64](#uint64) |  | Number of dropped packets. / For incoming direction, it implies BESS is not picking up fast enough. / For outgoing direction, non-zero drop counter indicates that the &#34;peer&#34; / of this port is the performance bottleneck: namely, VMs/containers/apps / for virtual ports, or PCIe/NIC/link for physical port. |
-| bytes | [uint64](#uint64) |  | Total number of bytes, not including Frame CRC or Ethernet overheads |
-| requested_hist | [uint64](#uint64) | repeated | Histogram of how many times a given number of packets in a batch was requested. |
-| actual_hist | [uint64](#uint64) | repeated | Histogram of how many times a given number of packets in a batch were actually processed. |
-| diff_hist | [uint64](#uint64) | repeated | Histogram of the difference between the requested batch size and the actual number of packets processed in that batch. |
-
-
-
-
-
-
-<a name="bess.pb.GetTcStatsRequest"/>
-
-### GetTcStatsRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of TC |
-
-
-
-
-
-
-<a name="bess.pb.GetTcStatsResponse"/>
-
-### GetTcStatsResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| timestamp | [double](#double) |  | The time that stat counters were read |
-| count | [uint64](#uint64) |  | THe following counters represent the total amount of accumulated resource / usage of a module since its creation.
-
-/ # of scheduled times |
-| cycles | [uint64](#uint64) |  | CPU cycles |
-| packets | [uint64](#uint64) |  | # of packets |
-| bits | [uint64](#uint64) |  | # of bits |
-
-
-
-
-
-
-<a name="bess.pb.ImportPluginRequest"/>
-
-### ImportPluginRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| path | [string](#string) |  | Path to the module library (*.so file) |
-
-
-
-
-
-
-<a name="bess.pb.ListDriversResponse"/>
-
-### ListDriversResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| driver_names | [string](#string) | repeated | List of availabe port drivers |
-
-
-
-
-
-
-<a name="bess.pb.ListGateHookClassResponse"/>
-
-### ListGateHookClassResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| names | [string](#string) | repeated | List of gatehook types |
-
-
-
-
-
-
-<a name="bess.pb.ListGateHooksResponse"/>
-
-### ListGateHooksResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| hooks | [GateHookInfo](#bess.pb.GateHookInfo) | repeated |  |
-
-
-
-
-
-
-<a name="bess.pb.ListMclassResponse"/>
-
-### ListMclassResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| names | [string](#string) | repeated | List of module types |
-
-
-
-
-
-
-<a name="bess.pb.ListModulesResponse"/>
-
-### ListModulesResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| modules | [ListModulesResponse.Module](#bess.pb.ListModulesResponse.Module) | repeated | List of all existing modules |
-
-
-
-
-
-
-<a name="bess.pb.ListModulesResponse.Module"/>
-
-### ListModulesResponse.Module
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of module |
-| mclass | [string](#string) |  | Module type |
-| desc | [string](#string) |  | Current status of module as a short, 1-line string |
-
-
-
-
-
-
-<a name="bess.pb.ListPluginsResponse"/>
-
-### ListPluginsResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| paths | [string](#string) | repeated | Paths to the module library (*.so file) |
-
-
-
-
-
-
-<a name="bess.pb.ListPortsResponse"/>
-
-### ListPortsResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| ports | [ListPortsResponse.Port](#bess.pb.ListPortsResponse.Port) | repeated | List of all existing ports |
-
-
-
-
-
-
-<a name="bess.pb.ListPortsResponse.Port"/>
-
-### ListPortsResponse.Port
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of port |
-| driver | [string](#string) |  | Name of port driver. |
-| mac_addr | [string](#string) |  | MAC address of the port |
-| num_inc_q | [uint64](#uint64) |  | Number of incoming/RX queues (Ext -&gt; BESS). |
-| num_out_q | [uint64](#uint64) |  | Number of outgoind/TX queues (BESS -&gt; Ext). |
-| size_inc_q | [uint64](#uint64) |  | Size of each incoming queue (# of packets). |
-| size_out_q | [uint64](#uint64) |  | Size of each incoming queue (# of packets). |
-| driver_arg | [google.protobuf.Any](#google.protobuf.Any) |  | Driver specific argument that was used for port initialization. See port_msg.proto |
-
-
-
-
-
-
-<a name="bess.pb.ListTcsRequest"/>
-
-### ListTcsRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| wid | [int64](#int64) |  | Specify a worker thread to fetch traffic classes. / To include all traffic classes on every worker, specify -1. |
-
-
-
-
-
-
-<a name="bess.pb.ListTcsResponse"/>
-
-### ListTcsResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| classes_status | [ListTcsResponse.TrafficClassStatus](#bess.pb.ListTcsResponse.TrafficClassStatus) | repeated |  |
-
-
-
-
-
-
-<a name="bess.pb.ListTcsResponse.TrafficClassStatus"/>
-
-### ListTcsResponse.TrafficClassStatus
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| class | [TrafficClass](#bess.pb.TrafficClass) |  |  |
-| parent | [string](#string) |  | Name of its parent TC |
-
-
-
-
-
-
-<a name="bess.pb.ListWorkersResponse"/>
-
-### ListWorkersResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| workers_status | [ListWorkersResponse.WorkerStatus](#bess.pb.ListWorkersResponse.WorkerStatus) | repeated | List of all existing workers |
-
-
-
-
-
-
-<a name="bess.pb.ListWorkersResponse.WorkerStatus"/>
-
-### ListWorkersResponse.WorkerStatus
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| wid | [int64](#int64) |  | Worker ID, starting from 0 |
-| core | [int64](#int64) |  | CPU core ID on which the worker is pinned |
-| running | [bool](#bool) |  | True if running, otherwise False. |
-| num_tcs | [int64](#int64) |  | Number of traffic classes running on the worker |
-| silent_drops | [int64](#int64) |  | Total number of packets that have been silently dropped on the worker. / Silent drops happen when a module transmit packets via disconnected / output gates. |
-
-
-
-
-
-
-<a name="bess.pb.MempoolDump"/>
-
-### MempoolDump
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| socket | [int32](#int32) |  | The socket this mempool belongs to |
-| initialized | [bool](#bool) |  | True when this mempool has been initialized |
-| mp_size | [uint32](#uint32) |  | The maximum size of this mempool |
-| mp_cache_size | [uint32](#uint32) |  | Size of per-lcore default local cache. |
-| mp_element_size | [uint32](#uint32) |  | Size of one element |
-| mp_populated_size | [uint32](#uint32) |  | Number of populated objects |
-| mp_available_count | [uint32](#uint32) |  | Number of entries in this mempool |
-| mp_in_use_count | [uint32](#uint32) |  | Number of elements which have been allocated from this mempool |
-| ring_count | [uint32](#uint32) |  | Number of entries in the backing ring |
-| ring_free_count | [uint32](#uint32) |  | Number of free entries in the backing ring |
-| ring_bytes | [uint64](#uint64) |  | Size of the backing ring in bytes |
-
-
-
-
-
-
-<a name="bess.pb.PauseWorkerRequest"/>
-
-### PauseWorkerRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| wid | [int64](#int64) |  | ID of the worker to be paused |
-
-
-
-
-
-
-<a name="bess.pb.Pcapng()"/>
-
-### Pcapng()
-Enable/Disable pcapng tapping at an input/output gate.
-/
-/ Once the tap is installed, all packets going through the gate will be
-/ captured and sent in pcapng format to the specified named pipe (FIFO).
-/ Unlike the Tcpdump hook, this also dumps a textual metadata representation,
-/ in the form of a comment to the Enhanced Packet Block. Thus you can run
-/ `tcpdump -r &lt;path to FIFO&gt;` or save the stream in a file.
-/ This feature may affect performance.
-/
-/ NOTE: There should be no running worker to run this command.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| fifo | [string](#string) |  | Path to the FIFO file. |
-| defer | [bool](#bool) |  | If set, we&#39;ll defer opening the FIFO. |
-| reconnect | [bool](#bool) |  | If set, we&#39;ll reconnect after failure. |
-
-
-
-
-
-
-<a name="bess.pb.PortConf"/>
-
-### PortConf
-All configuration parameters updatable at runtime
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| mac_addr | [string](#string) |  | MAC address for the new port. Should be &#34;xx:xx:xx:xx:xx:xx&#34; format. / Set to &#39;00:00:00:00:00:00&#39; to use the default/current MAC address |
-| mtu | [uint32](#uint32) |  | Port MTU. Set to 0 to accept the default port MTU |
-| admin_up | [bool](#bool) |  | Enable or disable the port. / Both admin and link (operational) states must be up to function |
-
-
-
-
-
-
-<a name="bess.pb.ResumeWorkerRequest"/>
-
-### ResumeWorkerRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| wid | [int64](#int64) |  | ID of the worker to be resumed |
-
-
-
-
-
-
-<a name="bess.pb.SetPortConfRequest"/>
-
-### SetPortConfRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| name | [string](#string) |  | Name of port |
-| conf | [PortConf](#bess.pb.PortConf) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.Tcpdump()"/>
-
-### Tcpdump()
-Enable/Disable tcpdump tapping at an input/output gate.
-/
-/ Once the tap is installed, all packets going through the gate will be
-/ captured and sent in PCAP format to the specified named pipe (FIFO).
-/ Thus you can run `tcpdump -r &lt;path to FIFO&gt;` or save the stream in a file.
-/ This feature may affect performance.
-/
-/ NOTE: There should be no running worker to run this command.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| fifo | [string](#string) |  | Path to the FIFO file. |
-| defer | [bool](#bool) |  | If set, we&#39;ll defer opening the FIFO. |
-| reconnect | [bool](#bool) |  | If set, we&#39;ll reconnect after failure. |
-
-
-
-
-
-
-<a name="bess.pb.Track()"/>
-
-### Track()
-Enable/Disable the &#34;Track&#34; hook on a gate (or all gates)
-/
-/ &#34;Track&#34; hook accumulates the number of total packets, batches and bits
-/  passing through a gate. This incurs some amount of CPU overheads. While
-/  the cost is very small, remember that the delay adds up at every gate.
-/
-/ NOTE: There should be no running worker to run this command.
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| bits | [bool](#bool) |  | Tracks bits too if True, else only packets and batches |
-
-
-
-
-
-
-<a name="bess.pb.TrafficClass"/>
-
-### TrafficClass
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| parent | [string](#string) |  | Name of parent TC |
-| name | [string](#string) |  | Name of TC |
-| blocked | [bool](#bool) |  | Is it running or ready to run at the moment? |
-| policy | [string](#string) |  | One of &#34;priority&#34;, &#34;weighted_fair&#34;, &#34;round_robin&#34;, &#34;rate_limit&#34;, &#34;leaf&#34; |
-| resource | [string](#string) |  | Type of resource to regulate. Only used for traffic classes of / weighted_fair and rate_limit types. / Should be one of resource types: &#34;count&#34;, &#34;cycle&#34;, &#34;packet&#34;, &#34;bit&#34; |
-| priority | [int64](#int64) |  | Used by &#34;priority&#34;. Lower number == high priority. FIXME: should be higher number == higher priority, to be consistent other uses of &#34;priority&#34; in BESS |
-| share | [int64](#int64) |  | Relative weight (share), used by &#34;weighted_fair&#34;. / 1 &lt;= share &lt;= 1024 is recommended. Higher number will result in / lower scheduling accuracy. |
-| wid | [int64](#int64) |  | Worker ID that this TC belongs to. If -1, the TC will be assigned / to an arbitrary worker. |
-| limit | [TrafficClass.LimitEntry](#bess.pb.TrafficClass.LimitEntry) | repeated | Long-term average of resource limit, in cycles/s, packets/s, ... |
-| max_burst | [TrafficClass.MaxBurstEntry](#bess.pb.TrafficClass.MaxBurstEntry) | repeated | Burst allowance of resource limit, in cycles, packets, bits, ... / If set to 0, no extra tokens will be saved. |
-| leaf_module_name | [string](#string) |  | Only for &#34;leaf&#34;: the task executed by this class. |
-| leaf_module_taskid | [uint64](#uint64) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.TrafficClass.LimitEntry"/>
-
-### TrafficClass.LimitEntry
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| key | [string](#string) |  |  |
-| value | [int64](#int64) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.TrafficClass.MaxBurstEntry"/>
-
-### TrafficClass.MaxBurstEntry
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| key | [string](#string) |  |  |
-| value | [int64](#int64) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.UnloadPluginRequest"/>
-
-### UnloadPluginRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| path | [string](#string) |  | Path to the module library (*.so file) |
-
-
-
-
-
-
-<a name="bess.pb.UpdateTcParamsRequest"/>
-
-### UpdateTcParamsRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| class | [TrafficClass](#bess.pb.TrafficClass) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.UpdateTcParentRequest"/>
-
-### UpdateTcParentRequest
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| class | [TrafficClass](#bess.pb.TrafficClass) |  |  |
-
-
-
-
-
-
-<a name="bess.pb.VersionResponse"/>
-
-### VersionResponse
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| error | [Error](#bess.pb.Error) |  |  |
-| version | [string](#string) |  | Version of bessd |
-
-
-
-
-
- 
-
- 
-
- 
-
- 
-
-
-
-<a name="error.proto"/>
-<p align="right"><a href="#top">Top</a></p>
-
-## error.proto
-
-
-
-<a name="bess.pb.Error"/>
-
-### Error
-
-
-
-| Field | Type | Label | Description |
-| ----- | ---- | ----- | ----------- |
-| code | [int32](#int32) |  | 0 for success, errno (&gt;0) for failure |
-| errmsg | [string](#string) |  |  |
-
-
-
-
-
- 
-
- 
-
- 
-
- 
-
-
-
-<a name="module_msg.proto"/>
+<a name="module_msg.proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
 ## module_msg.proto
 
 
 
-<a name="bess.pb.ACL()"/>
+<a name="bess.pb.ACL()"></a>
 
 ### ACL()
 The module ACL creates an access control module which by default blocks all traffic, unless it contains a rule which specifies otherwise.
@@ -1606,7 +158,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.ACL().Rule"/>
+<a name="bess.pb.ACL().Rule"></a>
 
 ### ACL().Rule
 One ACL rule is represented by the following 6-tuple.
@@ -1626,7 +178,7 @@ One ACL rule is represented by the following 6-tuple.
 
 
 
-<a name="bess.pb.ArpResponder()"/>
+<a name="bess.pb.ArpResponder()"></a>
 
 ### ArpResponder()
 The ARP Responder module is responding to ARP requests
@@ -1640,7 +192,7 @@ __Output Gates__: 1
 | ----- | ---- | ----- | ----------- |
 | ip | [string](#string) |  | One ARP IP-MAC mapping
 
-The IP |
+/ The IP |
 | mac_addr | [string](#string) |  | The MAC address |
 
 
@@ -1648,7 +200,7 @@ The IP |
 
 
 
-<a name="bess.pb.BPF()"/>
+<a name="bess.pb.BPF()"></a>
 
 ### BPF()
 The BPF module is an access control module that sends packets out on a particular gate based on whether they match a BPF filter.
@@ -1666,7 +218,7 @@ __Output Gates__: many (configurable)
 
 
 
-<a name="bess.pb.BPF().Filter"/>
+<a name="bess.pb.BPF().Filter"></a>
 
 ### BPF().Filter
 One BPF filter is represented by the following 3-tuple.
@@ -1683,7 +235,7 @@ One BPF filter is represented by the following 3-tuple.
 
 
 
-<a name="bess.pb.BPF.Clear()"/>
+<a name="bess.pb.BPF.Clear()"></a>
 
 ### BPF.Clear()
 The BPF module has a command `clear()` that takes no parameters.
@@ -1694,7 +246,7 @@ This command removes all filters from the module.
 
 
 
-<a name="bess.pb.Buffer()"/>
+<a name="bess.pb.Buffer()"></a>
 
 ### Buffer()
 The Buffer module takes no parameters to initialize (ie, `Buffer()` is sufficient to create one).
@@ -1709,7 +261,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Bypass()"/>
+<a name="bess.pb.Bypass()"></a>
 
 ### Bypass()
 The Bypass module forwards packets by emulating pre-defined packet processing overhead.
@@ -1731,7 +283,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.DRR()"/>
+<a name="bess.pb.DRR()"></a>
 
 ### DRR()
 The Module DRR provides fair scheduling of flows based on a quantum which is
@@ -1753,7 +305,7 @@ __Output_Gates__:  1
 
 
 
-<a name="bess.pb.DRRMaxFlowQueueSize()"/>
+<a name="bess.pb.DRRMaxFlowQueueSize()"></a>
 
 ### DRRMaxFlowQueueSize()
 The SetMaxQueueSize function sets a new maximum flow queue size for DRR module.
@@ -1770,7 +322,7 @@ that flow until the queue is below this size.
 
 
 
-<a name="bess.pb.DRRQuantum()"/>
+<a name="bess.pb.DRRQuantum()"></a>
 
 ### DRRQuantum()
 the SetQuantumSize function sets a new quantum for DRR module to operate on.
@@ -1785,7 +337,7 @@ the SetQuantumSize function sets a new quantum for DRR module to operate on.
 
 
 
-<a name="bess.pb.Dump()"/>
+<a name="bess.pb.Dump()"></a>
 
 ### Dump()
 The Dump module blindly forwards packets without modifying them. It periodically samples a packet and prints out out to the BESS log (by default stored in `/tmp/bessd.INFO`).
@@ -1803,7 +355,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Empty()"/>
+<a name="bess.pb.Empty()"></a>
 
 ### Empty()
 
@@ -1813,11 +365,11 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.EtherEncap()"/>
+<a name="bess.pb.EtherEncap()"></a>
 
 ### EtherEncap()
 The EtherEncap module wraps packets in an Ethernet header, but it takes no parameters. Instead, Ethernet source, destination, and type are pulled from a packet&#39;s metadata attributes.
-For example: `SetMetadata(&#39;dst_mac&#39;, 11:22:33:44:55) -&gt; EtherEncap()`
+For example: `SetMetadata('dst_mac', 11:22:33:44:55) -> EtherEncap()`
 This is useful when upstream modules wish to assign a MAC address to a packet, e.g., due to an ARP request.
 
 __Input Gates__: 1
@@ -1828,7 +380,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.ExactMatch()"/>
+<a name="bess.pb.ExactMatch()"></a>
 
 ### ExactMatch()
 The ExactMatch module splits packets along output gates according to exact match values in arbitrary packet fields.
@@ -1851,7 +403,7 @@ __Output Gates__: many (configurable)
 
 
 
-<a name="bess.pb.ExactMatch.Add()"/>
+<a name="bess.pb.ExactMatch.Add()"></a>
 
 ### ExactMatch.Add()
 The ExactMatch module has a command `add(...)` that takes two parameters.
@@ -1860,7 +412,7 @@ which values to check for over these fields.
 add() inserts a new rule into the ExactMatch module such that traffic matching
 that bytestring will be forwarded
 out a specified gate.
-Example use: `add(fields=[aton(&#39;12.3.4.5&#39;), aton(&#39;5.4.3.2&#39;)], gate=2)`
+Example use: `add(fields=[aton('12.3.4.5'), aton('5.4.3.2')], gate=2)`
 
 
 | Field | Type | Label | Description |
@@ -1873,7 +425,7 @@ Example use: `add(fields=[aton(&#39;12.3.4.5&#39;), aton(&#39;5.4.3.2&#39;)], ga
 
 
 
-<a name="bess.pb.ExactMatch.Clear()"/>
+<a name="bess.pb.ExactMatch.Clear()"></a>
 
 ### ExactMatch.Clear()
 The ExactMatch module has a command `clear()` which takes no parameters.
@@ -1884,11 +436,11 @@ This command removes all rules from the ExactMatch module.
 
 
 
-<a name="bess.pb.ExactMatch.Delete()"/>
+<a name="bess.pb.ExactMatch.Delete()"></a>
 
 ### ExactMatch.Delete()
 The ExactMatch module has a command `delete(...)` which deletes an existing rule.
-Example use: `delete(fields=[aton(&#39;12.3.4.5&#39;), aton(&#39;5.4.3.2&#39;)])`
+Example use: `delete(fields=[aton('12.3.4.5'), aton('5.4.3.2')])`
 
 
 | Field | Type | Label | Description |
@@ -1900,7 +452,7 @@ Example use: `delete(fields=[aton(&#39;12.3.4.5&#39;), aton(&#39;5.4.3.2&#39;)])
 
 
 
-<a name="bess.pb.ExactMatch.SetDefaultGate()"/>
+<a name="bess.pb.ExactMatch.SetDefaultGate()"></a>
 
 ### ExactMatch.SetDefaultGate()
 The ExactMatch module has a command `set_default_gate(...)` which takes one parameter.
@@ -1917,7 +469,7 @@ Example use in bessctl: `setDefaultGate(gate=2)`
 
 
 
-<a name="bess.pb.ExactMatchConfig"/>
+<a name="bess.pb.ExactMatchConfig"></a>
 
 ### ExactMatchConfig
 ExactMatchConfig represents the current runtime configuration
@@ -1935,7 +487,7 @@ set by set_runtime_config.
 
 
 
-<a name="bess.pb.FlowGen()"/>
+<a name="bess.pb.FlowGen()"></a>
 
 ### FlowGen()
 The FlowGen module generates simulated TCP flows of packets with correct SYN/FIN flags and sequence numbers.
@@ -1965,7 +517,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.FlowGen.SetBurst()"/>
+<a name="bess.pb.FlowGen.SetBurst()"></a>
 
 ### FlowGen.SetBurst()
 The FlowGen module has a command `set_burst(...)` that allows you to specify
@@ -1982,7 +534,7 @@ by the module.
 
 
 
-<a name="bess.pb.GenericDecap()"/>
+<a name="bess.pb.GenericDecap()"></a>
 
 ### GenericDecap()
 The GenericDecap module strips off the first few bytes of data from a packet.
@@ -2000,7 +552,7 @@ __Ouptut Gates__: 1
 
 
 
-<a name="bess.pb.GenericEncap()"/>
+<a name="bess.pb.GenericEncap()"></a>
 
 ### GenericEncap()
 The GenericEncap module adds a header to packets passing through it.
@@ -2013,8 +565,8 @@ e.g.: `GenericEncap([{&#39;size&#39;: 4, &#39;value&#39;: 0xdeadbeef},
                      {&#39;size&#39;: 2, &#39;attribute&#39;: &#39;foo&#39;},
                      {&#39;size&#39;: 2, &#39;value&#39;: 0x1234}])`
 will prepend a 8-byte header:
-   `de ad be ef &lt;xx&gt; &lt;xx&gt; 12 34`
-where the 2-byte `&lt;xx&gt; &lt;xx&gt;` comes from the value of metadata attribute `&#39;foo&#39;`
+   `de ad be ef <xx> <xx> 12 34`
+where the 2-byte `<xx> <xx>` comes from the value of metadata attribute `'foo'`
 for each packet.
 An example script using GenericEncap is in [`bess/bessctl/conf/samples/generic_encap.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/generic_encap.bess).
 
@@ -2031,7 +583,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.GenericEncap().EncapField"/>
+<a name="bess.pb.GenericEncap().EncapField"></a>
 
 ### GenericEncap().EncapField
 An EncapField represents one field in the new packet header.
@@ -2048,12 +600,12 @@ An EncapField represents one field in the new packet header.
 
 
 
-<a name="bess.pb.HashLB()"/>
+<a name="bess.pb.HashLB()"></a>
 
 ### HashLB()
 The HashLB module partitions packets between output gates according to either
-a hash over their MAC src/dst (`mode=&#39;l2&#39;`), their IP src/dst (`mode=&#39;l3&#39;`), the full
-IP/TCP 5-tuple (`mode=&#39;l4&#39;`), or the N-tuple defined by `fields`.
+a hash over their MAC src/dst (`mode='l2'`), their IP src/dst (`mode='l3'`), the full
+IP/TCP 5-tuple (`mode='l4'`), or the N-tuple defined by `fields`.
 
 __Input Gates__: 1
 __Output Gates__: many (configurable)
@@ -2062,7 +614,7 @@ __Output Gates__: many (configurable)
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | gates | [int64](#int64) | repeated | A list of gate numbers over which to partition packets |
-| mode | [string](#string) |  | The mode (`&#39;l2&#39;`, `&#39;l3&#39;`, or `&#39;l4&#39;`) for the hash function. |
+| mode | [string](#string) |  | The mode (`'l2'`, `'l3'`, or `'l4'`) for the hash function. |
 | fields | [Field](#bess.pb.Field) | repeated | A list of fields that define a custom tuple. |
 
 
@@ -2070,7 +622,7 @@ __Output Gates__: many (configurable)
 
 
 
-<a name="bess.pb.HashLB.SetGates()"/>
+<a name="bess.pb.HashLB.SetGates()"></a>
 
 ### HashLB.SetGates()
 The HashLB module has a command `set_gates(...)` which takes one parameter.
@@ -2087,21 +639,21 @@ Example use in bessctl: `lb.setGates(gates=[0,1,2,3])`
 
 
 
-<a name="bess.pb.HashLB.SetMode()"/>
+<a name="bess.pb.HashLB.SetMode()"></a>
 
 ### HashLB.SetMode()
 The HashLB module has a command `set_mode(...)` which takes two parameters.
 The `mode` parameter specifies whether the load balancer will hash over the
-src/dest ethernet header (`&#39;l2&#39;`), over the src/dest IP addresses (`&#39;l3&#39;`), or over
-the flow 5-tuple (`&#39;l4&#39;`).  Alternatively, if the `fields` parameter is set, the
+src/dest ethernet header (`'l2'`), over the src/dest IP addresses (`'l3'`), or over
+the flow 5-tuple (`'l4'`).  Alternatively, if the `fields` parameter is set, the
 load balancer will hash over the N-tuple with the specified offsets and
 sizes.
-Example use in bessctl: `lb.set_mode(&#39;l2&#39;)`
+Example use in bessctl: `lb.set_mode('l2')`
 
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [string](#string) |  | What fields to hash over, `&#39;l2&#39;`, `&#39;l3&#39;`, and `&#39;l4&#39;` are only valid values. |
+| mode | [string](#string) |  | What fields to hash over, `'l2'`, `'l3'`, and `'l4'` are only valid values. |
 | fields | [Field](#bess.pb.Field) | repeated | A list of fields that define a custom tuple. |
 
 
@@ -2109,7 +661,7 @@ Example use in bessctl: `lb.set_mode(&#39;l2&#39;)`
 
 
 
-<a name="bess.pb.IPEncap()"/>
+<a name="bess.pb.IPEncap()"></a>
 
 ### IPEncap()
 Encapsulates a packet with an IP header, where IP src, dst, and proto are filled in
@@ -2124,7 +676,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.IPLookup()"/>
+<a name="bess.pb.IPLookup()"></a>
 
 ### IPLookup()
 An IPLookup module perfroms LPM lookups over a packet destination.
@@ -2145,13 +697,13 @@ __Output Gates__: many (configurable, depending on rule values)
 
 
 
-<a name="bess.pb.IPLookup.Add()"/>
+<a name="bess.pb.IPLookup.Add()"></a>
 
 ### IPLookup.Add()
 The IPLookup module has a command `add(...)` which takes three paramters.
 This function accepts the routing rules -- CIDR prefix, CIDR prefix length,
 and what gate to forward matching traffic out on.
-Example use in bessctl: `table.add(prefix=&#39;10.0.0.0&#39;, prefix_len=8, gate=2)`
+Example use in bessctl: `table.add(prefix='10.0.0.0', prefix_len=8, gate=2)`
 
 
 | Field | Type | Label | Description |
@@ -2165,7 +717,7 @@ Example use in bessctl: `table.add(prefix=&#39;10.0.0.0&#39;, prefix_len=8, gate
 
 
 
-<a name="bess.pb.IPLookup.Clear()"/>
+<a name="bess.pb.IPLookup.Clear()"></a>
 
 ### IPLookup.Clear()
 The IPLookup module has a command `clear()` which takes no parameters.
@@ -2177,12 +729,12 @@ Example use in bessctl: `myiplookuptable.clear()`
 
 
 
-<a name="bess.pb.IPLookup.Delete()"/>
+<a name="bess.pb.IPLookup.Delete()"></a>
 
 ### IPLookup.Delete()
 The IPLookup module has a command `delete(...)` which takes two paramters.
 This function accepts the routing rules -- CIDR prefix, CIDR prefix length,
-Example use in bessctl: `table.delete(prefix=&#39;10.0.0.0&#39;, prefix_len=8)`
+Example use in bessctl: `table.delete(prefix='10.0.0.0', prefix_len=8)`
 
 
 | Field | Type | Label | Description |
@@ -2195,7 +747,7 @@ Example use in bessctl: `table.delete(prefix=&#39;10.0.0.0&#39;, prefix_len=8)`
 
 
 
-<a name="bess.pb.L2Forward()"/>
+<a name="bess.pb.L2Forward()"></a>
 
 ### L2Forward()
 An L2Forward module forwards packets to an output gate according to exact-match rules over
@@ -2217,7 +769,7 @@ __Ouput Gates__: many (configurable, depending on rules)
 
 
 
-<a name="bess.pb.L2Forward.Add()"/>
+<a name="bess.pb.L2Forward.Add()"></a>
 
 ### L2Forward.Add()
 The L2Forward module forwards traffic via exact match over the Ethernet
@@ -2234,7 +786,7 @@ MAC address and which gate the L2Forward module should direct it out of.
 
 
 
-<a name="bess.pb.L2Forward.Add().Entry"/>
+<a name="bess.pb.L2Forward.Add().Entry"></a>
 
 ### L2Forward.Add().Entry
 
@@ -2250,7 +802,7 @@ MAC address and which gate the L2Forward module should direct it out of.
 
 
 
-<a name="bess.pb.L2Forward.Delete()"/>
+<a name="bess.pb.L2Forward.Delete()"></a>
 
 ### L2Forward.Delete()
 The L2Forward module has a function `delete(...)` to remove a rule
@@ -2266,7 +818,7 @@ from the MAC forwarding table.
 
 
 
-<a name="bess.pb.L2Forward.Lookup()"/>
+<a name="bess.pb.L2Forward.Lookup()"></a>
 
 ### L2Forward.Lookup()
 The L2Forward module has a function `lookup(...)` to query what output gate
@@ -2282,7 +834,7 @@ a given MAC address will be forwared to; it returns the gate ID number.
 
 
 
-<a name="bess.pb.L2Forward.LookupResponse"/>
+<a name="bess.pb.L2Forward.LookupResponse"></a>
 
 ### L2Forward.LookupResponse
 This message type provides the reponse to the L2Forward function `lookup(..)`.
@@ -2298,7 +850,7 @@ It returns the gate that a requested MAC address is currently assigned to.
 
 
 
-<a name="bess.pb.L2Forward.Populate()"/>
+<a name="bess.pb.L2Forward.Populate()"></a>
 
 ### L2Forward.Populate()
 The L2Forward module has a command `populate(...)` which allows for fast creation
@@ -2322,7 +874,7 @@ addresses out gate 1.
 
 
 
-<a name="bess.pb.L2Forward.SetDefaultGate()"/>
+<a name="bess.pb.L2Forward.SetDefaultGate()"></a>
 
 ### L2Forward.SetDefaultGate()
 For traffic reaching the L2Forward module which does not match a MAC rule,
@@ -2339,7 +891,7 @@ to direct unmatched traffic to.
 
 
 
-<a name="bess.pb.MACSwap()"/>
+<a name="bess.pb.MACSwap()"></a>
 
 ### MACSwap()
 The MACSwap module takes no arguments. It swaps the src/destination MAC addresses
@@ -2353,7 +905,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Measure()"/>
+<a name="bess.pb.Measure()"></a>
 
 ### Measure()
 The measure module tracks latencies, packets per second, and other statistics.
@@ -2380,7 +932,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Measure.GetSummary()"/>
+<a name="bess.pb.Measure.GetSummary()"></a>
 
 ### Measure.GetSummary()
 The Measure module measures and collects latency/jitter data for packets
@@ -2403,7 +955,7 @@ Optionally, you can also retrieve percentile values by specifying points in
 
 
 
-<a name="bess.pb.Measure.GetSummaryResponse"/>
+<a name="bess.pb.Measure.GetSummaryResponse"></a>
 
 ### Measure.GetSummaryResponse
 The Measure module function `get_summary()` returns the following values.
@@ -2427,7 +979,7 @@ may not be a multiple of the resolution.
 
 
 
-<a name="bess.pb.Measure.GetSummaryResponse.Histogram"/>
+<a name="bess.pb.Measure.GetSummaryResponse.Histogram"></a>
 
 ### Measure.GetSummaryResponse.Histogram
 
@@ -2449,7 +1001,7 @@ may not be a multiple of the resolution.
 
 
 
-<a name="bess.pb.Merge()"/>
+<a name="bess.pb.Merge()"></a>
 
 ### Merge()
 The merge module takes no parameters. It has multiple input gates,
@@ -2463,7 +1015,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.MetadataTest()"/>
+<a name="bess.pb.MetadataTest()"></a>
 
 ### MetadataTest()
 The MetadataTest module is used for internal testing purposes.
@@ -2480,7 +1032,7 @@ The MetadataTest module is used for internal testing purposes.
 
 
 
-<a name="bess.pb.MetadataTest().ReadEntry"/>
+<a name="bess.pb.MetadataTest().ReadEntry"></a>
 
 ### MetadataTest().ReadEntry
 
@@ -2496,7 +1048,7 @@ The MetadataTest module is used for internal testing purposes.
 
 
 
-<a name="bess.pb.MetadataTest().UpdateEntry"/>
+<a name="bess.pb.MetadataTest().UpdateEntry"></a>
 
 ### MetadataTest().UpdateEntry
 
@@ -2512,7 +1064,7 @@ The MetadataTest module is used for internal testing purposes.
 
 
 
-<a name="bess.pb.MetadataTest().WriteEntry"/>
+<a name="bess.pb.MetadataTest().WriteEntry"></a>
 
 ### MetadataTest().WriteEntry
 
@@ -2528,7 +1080,7 @@ The MetadataTest module is used for internal testing purposes.
 
 
 
-<a name="bess.pb.MplsPop()"/>
+<a name="bess.pb.MplsPop()"></a>
 
 ### MplsPop()
 The MPLS pop module removes MPLS labels
@@ -2547,7 +1099,7 @@ __Output Gates__: 2
 
 
 
-<a name="bess.pb.NAT()"/>
+<a name="bess.pb.NAT()"></a>
 
 ### NAT()
 The NAT module implements Dynamic IPv4 address/port translation,
@@ -2573,7 +1125,7 @@ __Output Gates__: 2 (same as the input gate)
 
 
 
-<a name="bess.pb.NAT().ExternalAddress"/>
+<a name="bess.pb.NAT().ExternalAddress"></a>
 
 ### NAT().ExternalAddress
 
@@ -2589,7 +1141,7 @@ __Output Gates__: 2 (same as the input gate)
 
 
 
-<a name="bess.pb.NAT().PortRange"/>
+<a name="bess.pb.NAT().PortRange"></a>
 
 ### NAT().PortRange
 
@@ -2606,7 +1158,7 @@ __Output Gates__: 2 (same as the input gate)
 
 
 
-<a name="bess.pb.NoOp()"/>
+<a name="bess.pb.NoOp()"></a>
 
 ### NoOp()
 This module is used for testing purposes.
@@ -2616,7 +1168,7 @@ This module is used for testing purposes.
 
 
 
-<a name="bess.pb.PortInc()"/>
+<a name="bess.pb.PortInc()"></a>
 
 ### PortInc()
 The PortInc module connects a physical or virtual port and releases
@@ -2638,7 +1190,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.PortInc.SetBurst()"/>
+<a name="bess.pb.PortInc.SetBurst()"></a>
 
 ### PortInc.SetBurst()
 The module PortInc has a function `set_burst(...)` that allows you to specify the
@@ -2655,7 +1207,7 @@ the module.
 
 
 
-<a name="bess.pb.PortOut()"/>
+<a name="bess.pb.PortOut()"></a>
 
 ### PortOut()
 The PortOut module connects to a physical or virtual port and pushes
@@ -2675,7 +1227,7 @@ __Output Gates__: 0
 
 
 
-<a name="bess.pb.Queue()"/>
+<a name="bess.pb.Queue()"></a>
 
 ### Queue()
 The Queue module implements a simple packet queue.
@@ -2695,7 +1247,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Queue.GetStatus()"/>
+<a name="bess.pb.Queue.GetStatus()"></a>
 
 ### Queue.GetStatus()
 Modules that are queues or contain queues may contain functions
@@ -2706,7 +1258,7 @@ Modules that are queues or contain queues may contain functions
 
 
 
-<a name="bess.pb.Queue.GetStatusResponse"/>
+<a name="bess.pb.Queue.GetStatusResponse"></a>
 
 ### Queue.GetStatusResponse
 Modules that are queues or contain queues may contain functions
@@ -2727,7 +1279,7 @@ size.
 
 
 
-<a name="bess.pb.Queue.SetBurst()"/>
+<a name="bess.pb.Queue.SetBurst()"></a>
 
 ### Queue.SetBurst()
 The module Queue has a function `set_burst(...)` that allows you to specify
@@ -2744,7 +1296,7 @@ by the module.
 
 
 
-<a name="bess.pb.Queue.SetSize()"/>
+<a name="bess.pb.Queue.SetSize()"></a>
 
 ### Queue.SetSize()
 The module Queue has a function `set_size(...)` that allows specifying the
@@ -2760,7 +1312,7 @@ size of the queue in total number of packets.
 
 
 
-<a name="bess.pb.QueueInc()"/>
+<a name="bess.pb.QueueInc()"></a>
 
 ### QueueInc()
 The module QueueInc produces input packets from a physical or virtual port.
@@ -2783,7 +1335,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.QueueInc.SetBurst()"/>
+<a name="bess.pb.QueueInc.SetBurst()"></a>
 
 ### QueueInc.SetBurst()
 The module QueueInc has a function `set_burst(...)` that allows you to specify
@@ -2800,7 +1352,7 @@ by the module.
 
 
 
-<a name="bess.pb.QueueOut()"/>
+<a name="bess.pb.QueueOut()"></a>
 
 ### QueueOut()
 The QueueOut module releases packets to a physical or virtual port.
@@ -2822,7 +1374,7 @@ __Output Gates__: 0
 
 
 
-<a name="bess.pb.RandomSplit()"/>
+<a name="bess.pb.RandomSplit()"></a>
 
 ### RandomSplit()
 The RandomSplit module randomly split/drop packets
@@ -2841,7 +1393,7 @@ __Output Gates__: many (configurable)
 
 
 
-<a name="bess.pb.RandomSplit.SetDroprate()"/>
+<a name="bess.pb.RandomSplit.SetDroprate()"></a>
 
 ### RandomSplit.SetDroprate()
 The RandomSplit module has a function `set_droprate(...)` which specifies
@@ -2857,7 +1409,7 @@ the probability of dropping packets
 
 
 
-<a name="bess.pb.RandomSplit.SetGates()"/>
+<a name="bess.pb.RandomSplit.SetGates()"></a>
 
 ### RandomSplit.SetGates()
 The RandomSplit module has a function `set_gates(...)` which changes
@@ -2873,7 +1425,7 @@ the total number of output gates in the module.
 
 
 
-<a name="bess.pb.RandomUpdate()"/>
+<a name="bess.pb.RandomUpdate()"></a>
 
 ### RandomUpdate()
 The RandomUpdate module rewrites a specified field (`offset` and `size`) in a packet
@@ -2892,7 +1444,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.RandomUpdate().Field"/>
+<a name="bess.pb.RandomUpdate().Field"></a>
 
 ### RandomUpdate().Field
 RandomUpdate&#39;s Field specifies where to rewrite, and what values to rewrite
@@ -2911,7 +1463,7 @@ in each packet processed.
 
 
 
-<a name="bess.pb.RandomUpdate.Clear()"/>
+<a name="bess.pb.RandomUpdate.Clear()"></a>
 
 ### RandomUpdate.Clear()
 The function `clear()` for RandomUpdate takes no parameters and clears all
@@ -2922,7 +1474,7 @@ state in the module.
 
 
 
-<a name="bess.pb.Replicate()"/>
+<a name="bess.pb.Replicate()"></a>
 
 ### Replicate()
 The Replicate module makes copies of a packet sending one copy out over each
@@ -2941,7 +1493,7 @@ __Output Gates__: many (configurable)
 
 
 
-<a name="bess.pb.Replicate.SetGates()"/>
+<a name="bess.pb.Replicate.SetGates()"></a>
 
 ### Replicate.SetGates()
 The Replicate module has a function `set_gates(...)` which changes
@@ -2957,7 +1509,7 @@ the total number of output gates in the module.
 
 
 
-<a name="bess.pb.Rewrite()"/>
+<a name="bess.pb.Rewrite()"></a>
 
 ### Rewrite()
 The Rewrite module replaces an entire packet body with a packet &#34;template&#34;
@@ -2977,7 +1529,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Rewrite.Clear()"/>
+<a name="bess.pb.Rewrite.Clear()"></a>
 
 ### Rewrite.Clear()
 The function `clear()` for Rewrite takes no parameters and clears all state
@@ -2988,7 +1540,7 @@ in the module.
 
 
 
-<a name="bess.pb.RoundRobin()"/>
+<a name="bess.pb.RoundRobin()"></a>
 
 ### RoundRobin()
 The RoundRobin module splits packets from one input gate across multiple output
@@ -3001,14 +1553,14 @@ __Output Gates__: many (configurable)
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | gates | [int64](#int64) | repeated | A list of gate numbers to split packets across. |
-| mode | [string](#string) |  | Whether to split across gate with every `&#39;packet&#39;` or every `&#39;batch&#39;`. |
+| mode | [string](#string) |  | Whether to split across gate with every `'packet'` or every `'batch'`. |
 
 
 
 
 
 
-<a name="bess.pb.RoundRobin.SetGates()"/>
+<a name="bess.pb.RoundRobin.SetGates()"></a>
 
 ### RoundRobin.SetGates()
 The RoundRobin module has a function `set_gates(...)` which changes
@@ -3024,7 +1576,7 @@ the total number of output gates in the module.
 
 
 
-<a name="bess.pb.RoundRobin.SetMode()"/>
+<a name="bess.pb.RoundRobin.SetMode()"></a>
 
 ### RoundRobin.SetMode()
 The RoundRobin module has a function `set_mode(...)` which specifies whether
@@ -3033,14 +1585,14 @@ to balance traffic across gates per-packet or per-batch.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [string](#string) |  | whether to perform `&#39;packet&#39;` or `&#39;batch&#39;` round robin partitioning. |
+| mode | [string](#string) |  | whether to perform `'packet'` or `'batch'` round robin partitioning. |
 
 
 
 
 
 
-<a name="bess.pb.SetMetadata()"/>
+<a name="bess.pb.SetMetadata()"></a>
 
 ### SetMetadata()
 The SetMetadata module adds metadata attributes to packets, which are not stored
@@ -3060,7 +1612,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.SetMetadata().Attribute"/>
+<a name="bess.pb.SetMetadata().Attribute"></a>
 
 ### SetMetadata().Attribute
 SetMetadata Attribute describes a metadata attribute and value to attach to every packet.
@@ -3084,7 +1636,7 @@ metadata_value = (packet_value &gt;&gt; `rshift_bits`) &amp; `mask`.
 
 
 
-<a name="bess.pb.Sink()"/>
+<a name="bess.pb.Sink()"></a>
 
 ### Sink()
 The sink module drops all packets that are sent to it.
@@ -3097,7 +1649,7 @@ __Output Gates__: 0
 
 
 
-<a name="bess.pb.Source()"/>
+<a name="bess.pb.Source()"></a>
 
 ### Source()
 The Source module generates packets with no payload contents.
@@ -3115,7 +1667,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Source.SetBurst()"/>
+<a name="bess.pb.Source.SetBurst()"></a>
 
 ### Source.SetBurst()
 The Source module has a function `set_burst(...)` which
@@ -3132,7 +1684,7 @@ from the module.
 
 
 
-<a name="bess.pb.Source.SetPktSize()"/>
+<a name="bess.pb.Source.SetPktSize()"></a>
 
 ### Source.SetPktSize()
 The Source module has a function `set_pkt_size(...)` which specifies the size
@@ -3148,7 +1700,7 @@ of packets to be produced by the Source module.
 
 
 
-<a name="bess.pb.Split()"/>
+<a name="bess.pb.Split()"></a>
 
 ### Split()
 The Split module is a basic classifier which directs packets out a gate
@@ -3170,7 +1722,7 @@ __Output Gates__: many (up to 2^(size * 8))
 
 
 
-<a name="bess.pb.StaticNAT()"/>
+<a name="bess.pb.StaticNAT()"></a>
 
 ### StaticNAT()
 Static NAT module implements one-to-one translation of source/destination
@@ -3201,7 +1753,7 @@ __Output Gates__: 2 (same as the input gate)
 
 
 
-<a name="bess.pb.StaticNAT().AddressRange"/>
+<a name="bess.pb.StaticNAT().AddressRange"></a>
 
 ### StaticNAT().AddressRange
 
@@ -3217,7 +1769,7 @@ __Output Gates__: 2 (same as the input gate)
 
 
 
-<a name="bess.pb.StaticNAT().AddressRangePair"/>
+<a name="bess.pb.StaticNAT().AddressRangePair"></a>
 
 ### StaticNAT().AddressRangePair
 
@@ -3233,7 +1785,7 @@ __Output Gates__: 2 (same as the input gate)
 
 
 
-<a name="bess.pb.Timestamp()"/>
+<a name="bess.pb.Timestamp()"></a>
 
 ### Timestamp()
 The timestamp module takes an offset parameter. It inserts the current
@@ -3254,7 +1806,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Update()"/>
+<a name="bess.pb.Update()"></a>
 
 ### Update()
 The Update module rewrites a field in a packet&#39;s data with a specific value.
@@ -3272,7 +1824,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.Update().Field"/>
+<a name="bess.pb.Update().Field"></a>
 
 ### Update().Field
 Update Field describes where in a packet&#39;s data to rewrite, and with what value.
@@ -3289,7 +1841,7 @@ Update Field describes where in a packet&#39;s data to rewrite, and with what va
 
 
 
-<a name="bess.pb.Update.Clear()"/>
+<a name="bess.pb.Update.Clear()"></a>
 
 ### Update.Clear()
 The function `clear()` for Update takes no parameters and clears all state in
@@ -3300,7 +1852,7 @@ the module.
 
 
 
-<a name="bess.pb.UrlFilter()"/>
+<a name="bess.pb.UrlFilter()"></a>
 
 ### UrlFilter()
 The URLFilter performs TCP reconstruction over a flow and blocks
@@ -3322,7 +1874,7 @@ clear() command takes an empty argument.
 
 
 
-<a name="bess.pb.UrlFilter().Url"/>
+<a name="bess.pb.UrlFilter().Url"></a>
 
 ### UrlFilter().Url
 A URL consists of a host and a path.
@@ -3338,7 +1890,7 @@ A URL consists of a host and a path.
 
 
 
-<a name="bess.pb.UrlFilterConfig"/>
+<a name="bess.pb.UrlFilterConfig"></a>
 
 ### UrlFilterConfig
 The runtime configuration of a URLFilter is the current
@@ -3356,7 +1908,7 @@ get_runtime_config.
 
 
 
-<a name="bess.pb.VLANPop()"/>
+<a name="bess.pb.VLANPop()"></a>
 
 ### VLANPop()
 VLANPop removes the VLAN tag.
@@ -3369,7 +1921,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.VLANPush()"/>
+<a name="bess.pb.VLANPush()"></a>
 
 ### VLANPush()
 VLANPush appends a VLAN tag with a specified TCI value.
@@ -3387,7 +1939,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.VLANSplit()"/>
+<a name="bess.pb.VLANSplit()"></a>
 
 ### VLANSplit()
 Splits packets across output gates according to VLAN id (e.g., id 3 goes out gate 3).
@@ -3400,7 +1952,7 @@ __Output Gates__: many
 
 
 
-<a name="bess.pb.VXLANDecap()"/>
+<a name="bess.pb.VXLANDecap()"></a>
 
 ### VXLANDecap()
 VXLANDecap module decapsulates a VXLAN header on a packet.
@@ -3413,7 +1965,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.VXLANEncap()"/>
+<a name="bess.pb.VXLANEncap()"></a>
 
 ### VXLANEncap()
 VXLANEncap module wraps a packet in a VXLAN header with a specified destination port.
@@ -3431,7 +1983,7 @@ __Output Gates__: 1
 
 
 
-<a name="bess.pb.WildcardMatch()"/>
+<a name="bess.pb.WildcardMatch()"></a>
 
 ### WildcardMatch()
 The WildcardMatch module matches over multiple fields in a packet and
@@ -3453,7 +2005,7 @@ __Output Gates__: many (configurable)
 
 
 
-<a name="bess.pb.WildcardMatch.Add()"/>
+<a name="bess.pb.WildcardMatch.Add()"></a>
 
 ### WildcardMatch.Add()
 The module WildcardMatch has a command `add(...)` which inserts a new rule
@@ -3473,7 +2025,7 @@ into the WildcardMatch module. For an example of code using WilcardMatch see
 
 
 
-<a name="bess.pb.WildcardMatch.Clear()"/>
+<a name="bess.pb.WildcardMatch.Clear()"></a>
 
 ### WildcardMatch.Clear()
 The function `clear()` for WildcardMatch takes no parameters, it clears
@@ -3484,7 +2036,7 @@ all state in the WildcardMatch module (is equivalent to calling delete for all r
 
 
 
-<a name="bess.pb.WildcardMatch.Delete()"/>
+<a name="bess.pb.WildcardMatch.Delete()"></a>
 
 ### WildcardMatch.Delete()
 The module WildcardMatch has a command `delete(...)` which removes a rule -- simply specify the values and masks from the previously inserted rule to remove them.
@@ -3500,7 +2052,7 @@ The module WildcardMatch has a command `delete(...)` which removes a rule -- sim
 
 
 
-<a name="bess.pb.WildcardMatch.SetDefaultGate()"/>
+<a name="bess.pb.WildcardMatch.SetDefaultGate()"></a>
 
 ### WildcardMatch.SetDefaultGate()
 For traffic which does not match any rule in the WildcardMatch module,
@@ -3516,7 +2068,7 @@ the `set_default_gate(...)` function specifies which gate to send this extra tra
 
 
 
-<a name="bess.pb.WildcardMatchConfig"/>
+<a name="bess.pb.WildcardMatchConfig"></a>
 
 ### WildcardMatchConfig
 WildcardMatchConfig represents the current runtime configuration
@@ -3534,7 +2086,7 @@ set by set_runtime_config.
 
 
 
-<a name="bess.pb.WorkerSplit()"/>
+<a name="bess.pb.WorkerSplit()"></a>
 
 ### WorkerSplit()
 WorkerSplit splits packets based on the worker calling ProcessBatch(). It has
@@ -3561,7 +2113,7 @@ __Output Gates__: many
 
 
 
-<a name="bess.pb.WorkerSplit().WorkerGatesEntry"/>
+<a name="bess.pb.WorkerSplit().WorkerGatesEntry"></a>
 
 ### WorkerSplit().WorkerGatesEntry
 
@@ -3586,87 +2138,14 @@ __Output Gates__: many
 
 
 
-<a name="service.proto"/>
-<p align="right"><a href="#top">Top</a></p>
-
-## service.proto
-
-
- 
-
- 
-
- 
-
-
-<a name="bess.pb.BESSControl"/>
-
-### BESSControl
-
-
-| Method Name | Request Type | Response Type | Description |
-| ----------- | ------------ | ------------- | ------------|
-| GetVersion | [EmptyRequest](#bess.pb.EmptyRequest) | [VersionResponse](#bess.pb.EmptyRequest) | Query version of bessd |
-| ResetAll | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Reset the current packet processing datapath to the initial state. / / This command is identical to the following sequence: / ResetModules() / ResetPorts() / ResetTcs() / ResetWorkers() / As it clears everything, BESS should appear as if the daemon has freshly / started (if not, it is a bug; please report). / / NOTE: There should be no running worker to run this command. |
-| KillBess | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Terminate the BESS daemon. / / BESS daemon shuts off in a graceful manner. Note that this command is / &#34;asynchronous&#34;: this command doesn&#39;t block until the BESS daemon has / shut off. / / NOTE: There should be no running worker to run this command. / FIXME: rename (e.g., Terminate) |
-| ImportPlugin | [ImportPluginRequest](#bess.pb.ImportPluginRequest) | [EmptyResponse](#bess.pb.ImportPluginRequest) | Import a plugin / / At the moment plugins can only contain module types, / but might also support drivers/hooks/schedulers in the future. |
-| UnloadPlugin | [UnloadPluginRequest](#bess.pb.UnloadPluginRequest) | [EmptyResponse](#bess.pb.UnloadPluginRequest) | Unload a plugin / / At the moment plugins can only contain module types, / but might also support drivers/hooks/schedulers in the future. |
-| ListPlugins | [EmptyRequest](#bess.pb.EmptyRequest) | [ListPluginsResponse](#bess.pb.EmptyRequest) | List imported plugins / / At the moment plugins can only contain module types, / but might also support drivers/hooks/schedulers in the future. |
-| PauseAll | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Pause all running workers temporarily / / Some RPC commands to BESS or individual modules/ports require that / threads must be inactive, to avoid race conditions. / For such commands, use PauseALl at the beginning and ResumeAll at the end. / PauseAll() / Some.1() / Some.2() / ... / ResumeAll() / Keep the duration as short as possible, to avoid packet drops. |
-| PauseWorker | [PauseWorkerRequest](#bess.pb.PauseWorkerRequest) | [EmptyResponse](#bess.pb.PauseWorkerRequest) | Pause the specified worker temporarily / / Some RPC commands to BESS or individual modules/ports require that / threads must be inactive, to avoid race conditions. / For such commands, use PauseWorker at the beginning and ResumeWorker at the end. / PauseWorker(0) / Some.1() / Some.2() / ... / ResumeWorker(0) / Keep the duration as short as possible, to avoid packet drops. |
-| ResumeWorker | [ResumeWorkerRequest](#bess.pb.ResumeWorkerRequest) | [EmptyResponse](#bess.pb.ResumeWorkerRequest) | Resume the specified worker |
-| ResumeAll | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Resume all paused workers |
-| ResetWorkers | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Remove all existing workers / / NOTE: There should be no running worker to run this command. |
-| ListWorkers | [EmptyRequest](#bess.pb.EmptyRequest) | [ListWorkersResponse](#bess.pb.EmptyRequest) | Enumerate all existing workers |
-| AddWorker | [AddWorkerRequest](#bess.pb.AddWorkerRequest) | [EmptyResponse](#bess.pb.AddWorkerRequest) | Create a new worker / / NOTE: There should be no running worker to run this command. |
-| DestroyWorker | [DestroyWorkerRequest](#bess.pb.DestroyWorkerRequest) | [EmptyResponse](#bess.pb.DestroyWorkerRequest) | Remove a single worker / / NOTE: There should be no running worker to run this command. |
-| ResetTcs | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Remove all existing traffic classes / / NOTE: There should be no running worker to run this command. |
-| ListTcs | [ListTcsRequest](#bess.pb.ListTcsRequest) | [ListTcsResponse](#bess.pb.ListTcsRequest) | Enumerate all existing workers |
-| CheckSchedulingConstraints | [EmptyRequest](#bess.pb.EmptyRequest) | [CheckSchedulingConstraintsResponse](#bess.pb.EmptyRequest) | Check scheduling contraints |
-| AddTc | [AddTcRequest](#bess.pb.AddTcRequest) | [EmptyResponse](#bess.pb.AddTcRequest) | Create a new traffic class / / NOTE: There should be no running worker to run this command. |
-| UpdateTcParams | [UpdateTcParamsRequest](#bess.pb.UpdateTcParamsRequest) | [EmptyResponse](#bess.pb.UpdateTcParamsRequest) | Update parameters of an existing traffic class / / NOTE: There should be no running worker to run this command. |
-| UpdateTcParent | [UpdateTcParentRequest](#bess.pb.UpdateTcParentRequest) | [EmptyResponse](#bess.pb.UpdateTcParentRequest) | Change parent (and child arguments) of an existing traffic class / / NOTE: There should be no running worker to run this command. |
-| GetTcStats | [GetTcStatsRequest](#bess.pb.GetTcStatsRequest) | [GetTcStatsResponse](#bess.pb.GetTcStatsRequest) | Collect statistics of a traffic class |
-| ListDrivers | [EmptyRequest](#bess.pb.EmptyRequest) | [ListDriversResponse](#bess.pb.EmptyRequest) | Enumerate all port drivers available |
-| GetDriverInfo | [GetDriverInfoRequest](#bess.pb.GetDriverInfoRequest) | [GetDriverInfoResponse](#bess.pb.GetDriverInfoRequest) | Query detailed information of a port driver |
-| ResetPorts | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Remove all initialized ports / / Will fail if there are modules that are still using ports. / (e.g., PortInc, PortOut, QueueInc, QueueOut) / / NOTE: There should be no running worker to run this command. |
-| ListPorts | [EmptyRequest](#bess.pb.EmptyRequest) | [ListPortsResponse](#bess.pb.EmptyRequest) | Enumerate all initialized ports |
-| CreatePort | [CreatePortRequest](#bess.pb.CreatePortRequest) | [CreatePortResponse](#bess.pb.CreatePortRequest) | Create a new port from the specified driver |
-| DestroyPort | [DestroyPortRequest](#bess.pb.DestroyPortRequest) | [EmptyResponse](#bess.pb.DestroyPortRequest) | Remove a port / / The port should not be being used by a port-related module. / (e.g., PortInc, PortOut, QueueInc, QueueOut) |
-| SetPortConf | [SetPortConfRequest](#bess.pb.SetPortConfRequest) | [EmptyResponse](#bess.pb.SetPortConfRequest) | Runtime-updatable configuration |
-| GetPortConf | [GetPortConfRequest](#bess.pb.GetPortConfRequest) | [GetPortConfResponse](#bess.pb.GetPortConfRequest) |  |
-| GetPortStats | [GetPortStatsRequest](#bess.pb.GetPortStatsRequest) | [GetPortStatsResponse](#bess.pb.GetPortStatsRequest) | Collect port statistics / / At the moment, per-queue stats are not supported. |
-| GetLinkStatus | [GetLinkStatusRequest](#bess.pb.GetLinkStatusRequest) | [GetLinkStatusResponse](#bess.pb.GetLinkStatusRequest) | Query link status |
-| ListMclass | [EmptyRequest](#bess.pb.EmptyRequest) | [ListMclassResponse](#bess.pb.EmptyRequest) | Enumerate all module types available |
-| GetMclassInfo | [GetMclassInfoRequest](#bess.pb.GetMclassInfoRequest) | [GetMclassInfoResponse](#bess.pb.GetMclassInfoRequest) | Query detailed information of a module type |
-| ResetModules | [EmptyRequest](#bess.pb.EmptyRequest) | [EmptyResponse](#bess.pb.EmptyRequest) | Remove all modules. / / This RPC will always succeed (unless there is a running worker) / / NOTE: There should be no running worker to run this command. |
-| ListModules | [EmptyRequest](#bess.pb.EmptyRequest) | [ListModulesResponse](#bess.pb.EmptyRequest) | Enumerate all initialized modules |
-| CreateModule | [CreateModuleRequest](#bess.pb.CreateModuleRequest) | [CreateModuleResponse](#bess.pb.CreateModuleRequest) | Create a new module instance from the given module type / / NOTE: There should be no running worker to run this command. |
-| DestroyModule | [DestroyModuleRequest](#bess.pb.DestroyModuleRequest) | [EmptyResponse](#bess.pb.DestroyModuleRequest) | Destroy an exsting module / / If the module is connected to other modules&#39; input/output gate, they are / disconnected first. All tasks created by the module will also be destoyed. / / NOTE: There should be no running worker to run this command. |
-| GetModuleInfo | [GetModuleInfoRequest](#bess.pb.GetModuleInfoRequest) | [GetModuleInfoResponse](#bess.pb.GetModuleInfoRequest) | Fetch detailed information of an module instance |
-| ConnectModules | [ConnectModulesRequest](#bess.pb.ConnectModulesRequest) | [EmptyResponse](#bess.pb.ConnectModulesRequest) | Connect two modules. / / Connect between m1&#39;s ogate and n2&#39;s igate (i.e., ackets sent to m1&#39;s ogate / will be fed to m2&#39;s igate). The oate can be connected to only one igate, / while the igate can be connected to multiple output gates. / / NOTE: There should be no running worker to run this command. |
-| DisconnectModules | [DisconnectModulesRequest](#bess.pb.DisconnectModulesRequest) | [EmptyResponse](#bess.pb.DisconnectModulesRequest) | Disconnect two modules. / / It removes a connection between two modules (you specify the previous one / and its output gate). All packets coming out from the ogate will be / dropped. Once disconnected, the ogate can be connected / to any input gate. / / NOTE: There should be no running worker to run this command. |
-| DumpMempool | [DumpMempoolRequest](#bess.pb.DumpMempoolRequest) | [DumpMempoolResponse](#bess.pb.DumpMempoolRequest) | Dump various stats about BESS&#39;s packet pools |
-| Module. | [.Request](#bess.pb..Request) | [.Response](#bess.pb..Request) | Send a command to the specified module instance. / / Each module type defines a list of modyle-specific commands, which / allow external programs to communicate with the module at runtime. / See module_msg.proto for details. / / NOTE: Some commands cannot be used if there are running workers. / For those commands you must pause all workers first. |
-| ListGateHookClass | [EmptyRequest](#bess.pb.EmptyRequest) | [ListGateHookClassResponse](#bess.pb.EmptyRequest) | Enumerate all gatehook types available |
-| GetGateHookClassInfo | [GetGateHookClassInfoRequest](#bess.pb.GetGateHookClassInfoRequest) | [GetGateHookClassInfoResponse](#bess.pb.GetGateHookClassInfoRequest) | Query detailed information of a gatehook type |
-| ConfigureGateHook | [ConfigureGateHookRequest](#bess.pb.ConfigureGateHookRequest) | [ConfigureGateHookResponse](#bess.pb.ConfigureGateHookRequest) | Enable/Disable a gate hook. |
-| ListGateHooks | [EmptyRequest](#bess.pb.EmptyRequest) | [ListGateHooksResponse](#bess.pb.EmptyRequest) | Enumerate all gatehook installed |
-| GateHook. | [GateHook.Request](#bess.pb.GateHook.Request) | [.Response](#bess.pb.GateHook.Request) | Send command to gate hook instance. |
-| ConfigureResumeHook | [ConfigureResumeHookRequest](#bess.pb.ConfigureResumeHookRequest) | [.Response](#bess.pb.ConfigureResumeHookRequest) | Enable/Disable a resume hook. |
-
- 
-
-
-
-<a name="util_msg.proto"/>
+<a name="util_msg.proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
 ## util_msg.proto
 This file contains some standard &#34;types&#34; for messages to/from BESS
 
 
-<a name="bess.pb.Field"/>
+<a name="bess.pb.Field"></a>
 
 ### Field
 The Field message represents one field in a packet -- either stored in metadata or in the packet body.
@@ -3683,7 +2162,7 @@ The Field message represents one field in a packet -- either stored in metadata 
 
 
 
-<a name="bess.pb.FieldData"/>
+<a name="bess.pb.FieldData"></a>
 
 ### FieldData
 The FieldData message encodes a value to insert into a packet; the value can be supplied as either an int or a bytestring.
