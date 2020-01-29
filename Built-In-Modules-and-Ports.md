@@ -4,7 +4,7 @@ __This text is auto-generated from comments in the module code.  To edit the con
 
 ## Table of Contents
 
-- [module_msg.proto](#module_msg.proto)
+- [module_msg_.proto](#module_msg_.proto)
     - [ACL()](#bess.pb.ACL())
     - [ACL().Rule](#bess.pb.ACL().Rule)
     - [ArpResponder()](#bess.pb.ArpResponder())
@@ -132,10 +132,10 @@ __This text is auto-generated from comments in the module code.  To edit the con
 
 
 
-<a name="module_msg.proto"></a>
+<a name="module_msg_.proto"></a>
 <p align="right"><a href="#top">Top</a></p>
 
-## module_msg.proto
+## module_msg_.proto
 
 
 
@@ -192,7 +192,7 @@ __Output Gates__: 1
 | ----- | ---- | ----- | ----------- |
 | ip | [string](#string) |  | One ARP IP-MAC mapping
 
-The IP |
+/ The IP |
 | mac_addr | [string](#string) |  | The MAC address |
 
 
@@ -920,9 +920,7 @@ __Output Gates__: 1
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| offset | [uint64](#uint64) |  | int64 warmup = 1; /// removed: instead of warmup delay, user should Clear()
-
-/ Where to store the current time within the packet, offset in bytes. |
+| offset | [uint64](#uint64) |  | Where to store the current time within the packet, offset in bytes. |
 | jitter_sample_prob | [double](#double) |  | How often the module should sample packets for inter-packet arrival measurements (to measure jitter). |
 | latency_ns_max | [uint64](#uint64) |  | maximum latency expected, in ns (default 0.1 s) |
 | latency_ns_resolution | [uint32](#uint32) |  | resolution, in ns (default 100) |
@@ -941,7 +939,7 @@ on the server for accurate measurement (as a result, the most typical use case i
 measuring roundtrip time).
 Optionally, you can also retrieve percentile values by specifying points in
 &#34;percentiles&#34;. For example, &#34;percentiles&#34; of [50.0, 99.0] will return
-[median, 99'th %-ile tail latency] in &#34;percentile_values_ns&#34; in the response.
+[median, 99&#39;th %-ile tail latency] in &#34;percentile_values_ns&#34; in the response.
 
 
 | Field | Type | Label | Description |
@@ -1112,7 +1110,7 @@ To see an example of NAT in use, see:
 Currently only supports TCP/UDP/ICMP.
 Note that address/port in packet payload (e.g., FTP) are NOT translated.
 
-__Input Gates__: 2 (0 for internal->external, and 1 for external->internal direction)
+__Input Gates__: 2 (0 for internal-&gt;external, and 1 for external-&gt;internal direction)
 __Output Gates__: 2 (same as the input gate)
 
 
@@ -1447,7 +1445,7 @@ __Output Gates__: 1
 <a name="bess.pb.RandomUpdate().Field"></a>
 
 ### RandomUpdate().Field
-RandomUpdate's Field specifies where to rewrite, and what values to rewrite
+RandomUpdate&#39;s Field specifies where to rewrite, and what values to rewrite
 in each packet processed.
 
 
@@ -1553,7 +1551,7 @@ __Output Gates__: many (configurable)
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | gates | [int64](#int64) | repeated | A list of gate numbers to split packets across. |
-| mode | [string](#string) |  | Whether to split across gate with every `&#39;packet&#39;` or every `&#39;batch&#39;`. |
+| mode | [string](#string) |  | Whether to split across gate with every `'packet'` or every `'batch'`. |
 
 
 
@@ -1585,7 +1583,7 @@ to balance traffic across gates per-packet or per-batch.
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| mode | [string](#string) |  | whether to perform `&#39;packet&#39;` or `&#39;batch&#39;` round robin partitioning. |
+| mode | [string](#string) |  | whether to perform `'packet'` or `'batch'` round robin partitioning. |
 
 
 
@@ -1618,7 +1616,7 @@ __Output Gates__: 1
 SetMetadata Attribute describes a metadata attribute and value to attach to every packet.
 If copying data from a packet buffer, SetMetadata can also logically shift
 then mask the value before storing it as metadata, i.e.,
-metadata_value = (packet_value >> `rshift_bits`) &amp; `mask`.
+metadata_value = (packet_value &gt;&gt; `rshift_bits`) &amp; `mask`.
 
 
 | Field | Type | Label | Description |
@@ -1740,7 +1738,7 @@ without NAT.
 
 Note that address in packet payload (e.g., FTP) are NOT translated.
 
-__Input Gates__: 2 (0 for internal->external, and 1 for external->internal direction)
+__Input Gates__: 2 (0 for internal-&gt;external, and 1 for external-&gt;internal direction)
 __Output Gates__: 2 (same as the input gate)
 
 
@@ -1809,7 +1807,7 @@ __Output Gates__: 1
 <a name="bess.pb.Update()"></a>
 
 ### Update()
-The Update module rewrites a field in a packet's data with a specific value.
+The Update module rewrites a field in a packet&#39;s data with a specific value.
 
 __Input Gates__: 1
 __Output Gates__: 1
@@ -1827,7 +1825,7 @@ __Output Gates__: 1
 <a name="bess.pb.Update().Field"></a>
 
 ### Update().Field
-Update Field describes where in a packet's data to rewrite, and with what value.
+Update Field describes where in a packet&#39;s data to rewrite, and with what value.
 
 
 | Field | Type | Label | Description |
@@ -1987,7 +1985,7 @@ __Output Gates__: 1
 
 ### WildcardMatch()
 The WildcardMatch module matches over multiple fields in a packet and
-pushes packets that do match out a specified gate, and those that don't out a default
+pushes packets that do match out a specified gate, and those that don&#39;t out a default
 gate. WildcardMatch is initialized with the fields it should inspect over,
 rules are added via the `add(...)` function.
 An example of WildcardMatch is in [`bess/bessctl/conf/samples/wildcardmatch.bess`](https://github.com/NetSys/bess/blob/master/bessctl/conf/samples/wildcardmatch.bess)
@@ -2106,7 +2104,7 @@ __Output Gates__: many
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| worker_gates | [WorkerSplit().WorkerGatesEntry](#bess.pb.WorkerSplit().WorkerGatesEntry) | repeated | ogate -> worker mask |
+| worker_gates | [WorkerSplit().WorkerGatesEntry](#bess.pb.WorkerSplit().WorkerGatesEntry) | repeated | ogate -&gt; worker mask |
 
 
 
