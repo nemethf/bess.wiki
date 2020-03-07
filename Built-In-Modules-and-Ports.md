@@ -192,7 +192,7 @@ __Output Gates__: 1
 | ----- | ---- | ----- | ----------- |
 | ip | [string](#string) |  | One ARP IP-MAC mapping
 
-/ The IP |
+The IP |
 | mac_addr | [string](#string) |  | The MAC address |
 
 
