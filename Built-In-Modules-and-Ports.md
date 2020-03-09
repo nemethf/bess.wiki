@@ -120,6 +120,16 @@ __This text is auto-generated from comments in the module code.  To edit the con
   
   
 
+- [ports/port_msg.proto](#ports/port_msg.proto)
+    - [PCAPPort()](#bess.pb.PCAPPort())
+    - [PMDPort()](#bess.pb.PMDPort())
+    - [UnixSocketPort()](#bess.pb.UnixSocketPort())
+    - [VPort()](#bess.pb.VPort())
+  
+  
+  
+  
+
 - [util_msg.proto](#util_msg.proto)
     - [Field](#bess.pb.Field)
     - [FieldData](#bess.pb.FieldData)
@@ -2121,6 +2131,98 @@ __Output Gates__: many
 | ----- | ---- | ----- | ----------- |
 | key | [uint32](#uint32) |  |  |
 | value | [uint32](#uint32) |  |  |
+
+
+
+
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+
+<a name="ports/port_msg.proto"></a>
+<p align="right"><a href="#top">Top</a></p>
+
+## ports/port_msg.proto
+
+
+
+<a name="bess.pb.PCAPPort()"></a>
+
+### PCAPPort()
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| dev | [string](#string) |  |  |
+
+
+
+
+
+
+<a name="bess.pb.PMDPort()"></a>
+
+### PMDPort()
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| loopback | [bool](#bool) |  |  |
+| port_id | [uint64](#uint64) |  |  |
+| pci | [string](#string) |  |  |
+| vdev | [string](#string) |  |  |
+| vlan_offload_rx_strip | [bool](#bool) |  | See http://dpdk.org/doc/dts/test_plans/dual_vlan_test_plan.html |
+| vlan_offload_rx_filter | [bool](#bool) |  |  |
+| vlan_offload_rx_qinq | [bool](#bool) |  |  |
+
+
+
+
+
+
+<a name="bess.pb.UnixSocketPort()"></a>
+
+### UnixSocketPort()
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| path | [string](#string) |  | Set the first character to &#34;@&#34; in place of \0 for abstract path / See manpage for unix(7). |
+| min_rx_interval_ns | [int64](#int64) |  | Minimum RX polling interval for system calls, when *idle*. / Use a negative number for unthrottled polling. If unspecified or 0, / it is set to 50,000 (50 microseconds, or 20k polls per second) |
+| confirm_connect | [bool](#bool) |  | If set, the port driver will send a confirmation once / the port is connected. This lets pybess avoid a race during / testing. See bessctl/test_utils.py for details. |
+
+
+
+
+
+
+<a name="bess.pb.VPort()"></a>
+
+### VPort()
+
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| ifname | [string](#string) |  |  |
+| docker | [string](#string) |  |  |
+| container_pid | [int64](#int64) |  |  |
+| netns | [string](#string) |  |  |
+| rxq_cpus | [int64](#int64) | repeated |  |
+| tx_tci | [uint64](#uint64) |  |  |
+| tx_outer_tci | [uint64](#uint64) |  |  |
+| loopback | [bool](#bool) |  |  |
+| ip_addrs | [string](#string) | repeated |  |
 
 
 
