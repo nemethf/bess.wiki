@@ -191,7 +191,9 @@ One ACL rule is represented by the following 6-tuple.
 <a name="bess.pb.ArpResponder()"></a>
 
 ### ArpResponder()
-The ARP Responder module is responding to ARP requests
+The ARP Responder module is responding to ARP requests.
+It has a function `add(...)` which adds one IP-MAC mapping.
+
 TODO: Dynamic learn new MAC&#39;s-IP&#39;s mapping
 
 __Input Gates__: 1
@@ -200,9 +202,7 @@ __Output Gates__: 1
 
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
-| ip | [string](#string) |  | One ARP IP-MAC mapping
-
-The IP |
+| ip | [string](#string) |  | The IP |
 | mac_addr | [string](#string) |  | The MAC address |
 
 
@@ -868,8 +868,8 @@ of the forwarding table given a range of MAC addresses. The function takes in a
 &#39;base&#39; MAC address, a count (number of MAC addresses), and a gate_id. The module
 will route all MAC addresses starting from the base address, up to base&#43;count address
 round-robin over gate_count total gates.
-For example, `populate(base='11:22:33:44:00', count = 10, gate_count = 2) would
-route addresses 11:22:33:44::(00, 02, 04, 06, 08) out a gate 0 and the odd-suffixed
+For example, `populate(base='11:22:33:44:00', count = 10, gate_count = 2)` would
+route addresses `11:22:33:44::(00, 02, 04, 06, 08)` out a gate 0 and the odd-suffixed
 addresses out gate 1.
 
 
