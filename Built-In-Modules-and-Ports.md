@@ -33,6 +33,7 @@ __This text is auto-generated from comments in the module code.  To edit the con
     - [HashLB()](#bess.pb.HashLB())
     - [HashLB.SetGates()](#bess.pb.HashLB.SetGates())
     - [HashLB.SetMode()](#bess.pb.HashLB.SetMode())
+    - [IPChecksum()](#bess.pb.IPChecksum())
     - [IPEncap()](#bess.pb.IPEncap())
     - [IPLookup()](#bess.pb.IPLookup())
     - [IPLookup.Add()](#bess.pb.IPLookup.Add())
@@ -46,6 +47,7 @@ __This text is auto-generated from comments in the module code.  To edit the con
     - [L2Forward.LookupResponse](#bess.pb.L2Forward.LookupResponse)
     - [L2Forward.Populate()](#bess.pb.L2Forward.Populate())
     - [L2Forward.SetDefaultGate()](#bess.pb.L2Forward.SetDefaultGate())
+    - [L4Checksum()](#bess.pb.L4Checksum())
     - [MACSwap()](#bess.pb.MACSwap())
     - [Measure()](#bess.pb.Measure())
     - [Measure.GetSummary()](#bess.pb.Measure.GetSummary())
@@ -671,6 +673,27 @@ Example use in bessctl: `lb.set_mode('l2')`
 
 
 
+<a name="bess.pb.IPChecksum()"></a>
+
+### IPChecksum()
+The IPChecksum module calculates the IPv4 checksum of packets. If
+verify is set to true, the module can be used to validate the checksum
+of the IPv4 packet. All non-IPv4 packets are forwarded without
+modification. Output gates: (0) Default, (1) Drop.
+
+__Input Gates__: 1
+__Output Gates__: 2
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| verify | [bool](#bool) |  | check checksum |
+
+
+
+
+
+
 <a name="bess.pb.IPEncap()"></a>
 
 ### IPEncap()
@@ -895,6 +918,27 @@ to direct unmatched traffic to.
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | gate | [int64](#int64) |  | The default gate to forward traffic which matches no entry to. |
+
+
+
+
+
+
+<a name="bess.pb.L4Checksum()"></a>
+
+### L4Checksum()
+The L4Checksum module calculates the UDP/IPv4 checksum of packets. If
+verify is set to true, the module can be used to validate the checksum
+of the UDP/IPv4 packet. All non-IPv4 packets are forwarded without
+modification. Output gates: (0) Default, (1) Drop.
+
+__Input Gates__: MAX_GATES
+__Output Gates__: 2
+
+
+| Field | Type | Label | Description |
+| ----- | ---- | ----- | ----------- |
+| verify | [bool](#bool) |  | check checksum |
 
 
 
