@@ -975,6 +975,7 @@ __Output Gates__: 1
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | offset | [uint64](#uint64) |  | Where to store the current time within the packet, offset in bytes. |
+| attr_name | [string](#string) |  | Where to store the current time as attribute |
 | jitter_sample_prob | [double](#double) |  | How often the module should sample packets for inter-packet arrival measurements (to measure jitter). |
 | latency_ns_max | [uint64](#uint64) |  | maximum latency expected, in ns (default 0.1 s) |
 | latency_ns_resolution | [uint32](#uint32) |  | resolution, in ns (default 100) |
@@ -1852,6 +1853,7 @@ __Output Gates__: 1
 | Field | Type | Label | Description |
 | ----- | ---- | ----- | ----------- |
 | offset | [uint64](#uint64) |  |  |
+| attr_name | [string](#string) |  |  |
 
 
 
